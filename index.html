@@ -3,210 +3,822 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Harshal Jain – Data Analyst</title>
-<meta name="description" content="Harshal Jain is a data analyst skilled in Python, SQL, Power BI and Excel, growing into machine learning, data engineering and generative AI.">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Harshal Jain – Data &amp; Business Analyst</title>
+<meta name="description" content="Harshal Jain is a Data &amp; Business Analyst skilled in Python, Power BI, Advanced Excel, and SQL, actively expanding into machine learning, AI, and generative AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#000;--fg:#f5f5f7;--mut:#86868b;--tile:#161617;--line:rgba(255,255,255,.12);
---g:linear-gradient(90deg,#ff9f0a,#ff375f 35%,#bf5af2 65%,#0a84ff);
---f:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",system-ui,sans-serif;--e:cubic-bezier(.16,1,.3,1)}
+:root{
+  --bg:#000;--fg:#f5f5f7;--mut:#86868b;--mut2:#a1a1a6;
+  --tile:#161617;--tile2:#1c1c1e;--line:rgba(255,255,255,.11);--line2:rgba(255,255,255,.18);
+  --g:linear-gradient(90deg,#ff9f0a,#ff375f 35%,#bf5af2 65%,#0a84ff);
+  --blue:#0a84ff;--blue2:#2997ff;--green:#30d158;--amber:#ff9f0a;--pink:#ff375f;--purple:#bf5af2;--cyan:#64d2ff;
+  --f:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --e:cubic-bezier(.16,1,.3,1)
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;color-scheme:dark;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--fg);font-family:var(--f);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid #0a84ff;outline-offset:3px;border-radius:8px}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:8px}
 .w{max-width:1120px;margin:0 auto;padding:0 24px}
-.big{font-size:clamp(40px,7.2vw,92px);font-weight:700;letter-spacing:-.045em;line-height:1.02}
-.sub{font-size:clamp(19px,2.2vw,28px);color:var(--mut);letter-spacing:-.015em;line-height:1.35;font-weight:500}
-.btn{display:inline-flex;align-items:center;padding:13px 26px;border-radius:980px;font-size:17px;font-weight:500;background:var(--fg);color:#000;transition:transform .4s var(--e),background .3s}
-.btn:hover{transform:scale(1.04)}
-.btn.o{background:transparent;color:#2997ff;padding-inline:8px}.btn.o:hover{text-decoration:underline;transform:none}
+.big{font-size:clamp(40px,7.2vw,90px);font-weight:700;letter-spacing:-.045em;line-height:1.02}
+.sub{font-size:clamp(18px,2.1vw,26px);color:var(--mut);letter-spacing:-.015em;line-height:1.38;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:980px;font-size:15px;font-weight:600;background:var(--fg);color:#000;border:none;cursor:pointer;transition:transform .35s var(--e),background .3s,opacity .3s;white-space:nowrap}
+.btn:hover{transform:scale(1.035)}
+.btn.sec{background:rgba(255,255,255,.1);color:var(--fg);border:1px solid var(--line)}
+.btn.sec:hover{background:rgba(255,255,255,.16)}
+.btn.o{background:transparent;color:var(--blue2);padding-inline:10px}
+.btn.o:hover{text-decoration:underline;transform:none}
+.g{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);margin-bottom:16px}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--cyan);display:inline-block}
 
-nav{position:fixed;inset:0 0 auto;height:52px;z-index:50;backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);background:rgba(0,0,0,.55);border-bottom:1px solid rgba(255,255,255,.08)}
-nav .w{height:100%;display:flex;align-items:center;justify-content:space-between;max-width:1280px}
-nav b{font-weight:600;font-size:17px;letter-spacing:-.02em}
-nav .l{display:flex;gap:30px;font-size:13px;color:#d2d2d7}nav .l a{opacity:.75;transition:.3s}nav .l a:hover{opacity:1}
-nav .pill{font-size:13px;padding:6px 14px;border-radius:980px;background:#0a84ff;color:#fff;font-weight:500}
+/* NAV */
+nav{position:fixed;inset:0 0 auto;height:52px;z-index:60;backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);background:rgba(0,0,0,.62);border-bottom:1px solid rgba(255,255,255,.08)}
+nav .w{height:100%;display:flex;align-items:center;justify-content:space-between;max-width:1280px;gap:16px}
+nav b{font-weight:600;font-size:16px;letter-spacing:-.02em;white-space:nowrap}
+nav .l{display:flex;gap:24px;font-size:13px;color:#d2d2d7}
+nav .l a{opacity:.72;transition:.25s;white-space:nowrap}
+nav .l a:hover{opacity:1}
+nav .nr{display:flex;align-items:center;gap:10px}
+nav .ghost{font-size:13px;padding:6px 13px;border-radius:980px;border:1px solid var(--line2);color:var(--fg);font-weight:500;transition:.25s;white-space:nowrap}
+nav .ghost:hover{background:rgba(255,255,255,.1)}
+nav .pill{font-size:13px;padding:6px 14px;border-radius:980px;background:var(--blue);color:#fff;font-weight:500;transition:.25s;white-space:nowrap}
+nav .pill:hover{background:#2997ff}
 
-/* HERO scroll story */
+/* HERO scroll story (preserved & enhanced with subtle telemetry) */
 #hero{height:420vh;position:relative}
 .stick{position:sticky;top:0;height:100vh;overflow:hidden}
 #cv{position:absolute;inset:0;width:100%;height:100%}
-.cap{position:absolute;left:0;right:0;top:19vh;text-align:center;padding:0 24px;opacity:0;pointer-events:none}
-.cap.last{top:12vh}
-.cap .big{max-width:900px;margin:0 auto}
-.cap .sub{max-width:620px;margin:20px auto 28px}
-.g{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.telemetry{position:absolute;top:72px;left:24px;right:24px;max-width:1232px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:rgba(255,255,255,.46);pointer-events:none;z-index:2;text-transform:uppercase}
+.telemetry .trk{display:flex;align-items:center;gap:10px}
+.telemetry .bar{width:84px;height:3px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+.telemetry .bar i{display:block;height:100%;width:0%;background:var(--g);border-radius:9px}
+.cap{position:absolute;left:0;right:0;top:20vh;text-align:center;padding:0 24px;opacity:0;pointer-events:none;z-index:3}
+.cap.last{top:11.5vh}
+.cap .big{max-width:920px;margin:0 auto}
+.cap .sub{max-width:680px;margin:18px auto 26px}
 .acts{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
-.open{display:inline-flex;gap:8px;align-items:center;margin-top:22px;font-size:14px;color:var(--mut)}
-.open i{width:7px;height:7px;border-radius:50%;background:#30d158;box-shadow:0 0 0 0 #30d158;animation:pl 2s infinite}
+.open{display:inline-flex;gap:8px;align-items:center;margin-top:20px;font-size:13.5px;color:var(--mut2)}
+.open i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 var(--green);animation:pl 2s infinite}
 @keyframes pl{70%{box-shadow:0 0 0 9px transparent}}
-#hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:10px;transition:opacity .5s}
+.hero-kpis{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.hero-kpis span{font-family:var(--mono);font-size:11.5px;color:#d2d2d7;padding:6px 12px;border-radius:980px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(10px)}
+#hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:12px;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:10px;transition:opacity .5s;z-index:3}
 #hint::after{content:"";width:1px;height:34px;background:linear-gradient(var(--mut),transparent);animation:dr 2s var(--e) infinite;transform-origin:top}
 @keyframes dr{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 
-/* statement */
-.st{padding:22vh 0}
-#st{font-size:clamp(30px,5vw,64px);font-weight:700;letter-spacing:-.04em;line-height:1.12;max-width:1000px}
-#st span{opacity:.16;transition:opacity .25s}
+/* STATEMENT */
+.st{padding:20vh 0 14vh}
+#st{font-size:clamp(28px,4.6vw,58px);font-weight:700;letter-spacing:-.04em;line-height:1.15;max-width:1020px}
+#st span{opacity:.15;transition:opacity .25s}
 
-section{padding:14vh 0}
-.hd{margin-bottom:64px}.hd .sub{margin-top:18px;max-width:640px}
+section{padding:11vh 0}
+.hd{margin-bottom:48px}.hd .sub{margin-top:16px;max-width:680px}
 
-/* bento */
+/* INTERACTIVE ANALYTICS DASHBOARD */
+.dash-shell{background:linear-gradient(180deg,rgba(28,28,30,.92),rgba(18,18,20,.96));border:1px solid var(--line);border-radius:36px;padding:28px;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.dash-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.dash-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.dash-title{font-family:var(--mono);font-size:12px;color:var(--mut2);letter-spacing:.04em}
+.dash-badge{font-family:var(--mono);font-size:11px;color:var(--green);padding:4px 10px;border-radius:980px;background:rgba(48,209,88,.1);border:1px solid rgba(48,209,88,.25)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.flt{padding:7px 14px;border-radius:980px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--mut2);font-size:12.5px;font-weight:500;cursor:pointer;transition:.25s}
+.flt:hover{color:var(--fg);border-color:var(--line2)}
+.flt.active{background:var(--fg);color:#000;border-color:var(--fg);font-weight:600}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.kpi{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:20px 22px;transition:transform .35s var(--e),border-color .3s}
+.kpi:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.18)}
+.kpi-lb{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.kpi-val{font-size:clamp(28px,3.2vw,40px);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin:10px 0 6px}
+.kpi-val.c1{color:#64d2ff}.kpi-val.c2{color:#30d158}.kpi-val.c3{color:#ff9f0a}.kpi-val.c4{color:#bf5af2}
+.kpi-sub{font-size:12.5px;color:var(--mut2)}
+
+.dash-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin-bottom:18px}
+.panel{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:26px;padding:24px;position:relative;overflow:hidden}
+.panel-hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.panel-hd h3{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.panel-hd span{font-family:var(--mono);font-size:11px;color:var(--mut)}
+
+/* Skill bars chart */
+.sbars{display:grid;gap:13px}
+.srow{display:grid;grid-template-columns:150px 1fr 112px;gap:12px;align-items:center;transition:opacity .3s,transform .3s}
+.srow.dim{opacity:.22}
+.srow-name{font-size:13.5px;font-weight:500;color:#e5e5ea}
+.srow-name small{display:block;font-size:11px;color:var(--mut);font-weight:400}
+.sbar-track{height:10px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;position:relative}
+.sbar-fill{height:100%;border-radius:999px;width:0;transition:width 1.1s var(--e)}
+.in .sbar-fill{width:var(--w)}
+.srow-lvl{font-family:var(--mono);font-size:10.5px;text-align:right;padding:4px 8px;border-radius:980px;border:1px solid rgba(255,255,255,.1);white-space:nowrap;justify-self:end}
+.lvl-core{color:#30d158;background:rgba(48,209,88,.1);border-color:rgba(48,209,88,.25)}
+.lvl-basic{color:#64d2ff;background:rgba(100,210,255,.1);border-color:rgba(100,210,255,.25)}
+.lvl-learn{color:#ff9f0a;background:rgba(255,159,10,.1);border-color:rgba(255,159,10,.25)}
+
+/* Donut chart */
+.donut-wrap{display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:center}
+.donut-box{position:relative;width:180px;height:180px;margin:0 auto}
+.donut-box svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dseg{fill:none;stroke-width:22;cursor:pointer;transition:stroke-width .25s var(--e),opacity .25s}
+.dseg:hover,.dseg.active{stroke-width:26}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:24px}
+.donut-center strong{font-size:28px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.donut-center small{font-size:11px;color:var(--mut2);margin-top:4px;line-height:1.25}
+.legend{display:grid;gap:10px}
+.lg-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:12px;cursor:pointer;transition:background .2s}
+.lg-item:hover,.lg-item.active{background:rgba(255,255,255,.07)}
+.lg-l{display:flex;align-items:center;gap:9px;font-size:13px}
+.lg-l i{width:10px;height:10px;border-radius:3px;flex:0 0 10px}
+.lg-item b{font-family:var(--mono);font-size:12px;color:#d2d2d7}
+
+/* Bottom row: workflow + timeline */
+.dash-grid2{display:grid;grid-template-columns:1.05fr 1fr;gap:18px}
+.wf-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px}
+.wf-btn{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px 8px;color:var(--mut2);cursor:pointer;text-align:center;transition:.25s}
+.wf-btn:hover{border-color:rgba(255,255,255,.22);color:var(--fg)}
+.wf-btn.active{background:rgba(10,132,255,.16);border-color:rgba(10,132,255,.55);color:#fff}
+.wf-btn small{display:block;font-family:var(--mono);font-size:10px;opacity:.7;margin-bottom:4px}
+.wf-btn b{font-size:12px;font-weight:600;display:block}
+.wf-detail{background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:16px 18px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.wf-detail p{font-size:13.5px;color:#d2d2d7;line-height:1.5}
+.wf-tools{display:flex;flex-wrap:wrap;gap:6px}
+.wf-tools span{font-family:var(--mono);font-size:11px;padding:3px 9px;border-radius:980px;background:rgba(255,255,255,.08);color:#64d2ff}
+
+.tl-svg{width:100%;height:165px;display:block}
+.tl-node{cursor:pointer;transition:r .2s}
+.tl-info{margin-top:8px;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tl-info b{font-size:13px;color:var(--fg)}
+.tl-info span{font-family:var(--mono);font-size:11px;color:var(--amber)}
+.tl-info p{width:100%;font-size:12.5px;color:var(--mut2)}
+.dash-note{margin-top:16px;font-family:var(--mono);font-size:11px;color:var(--mut);text-align:right}
+
+/* BENTO */
 .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
-.t{position:relative;background:var(--tile);border-radius:34px;padding:40px;min-height:380px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}
+.t{position:relative;background:var(--tile);border-radius:34px;padding:38px;min-height:360px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate;border:1px solid rgba(255,255,255,.06)}
 .t::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .5s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.09),transparent 60%)}
 .t:hover::before{opacity:1}
-.t h3{font-size:clamp(26px,3vw,40px);letter-spacing:-.035em;line-height:1.1;font-weight:700;max-width:440px}
-.t p{color:var(--mut);font-size:17px;margin-top:12px;max-width:420px}
+.t-badge{display:inline-flex;width:fit-content;font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:980px;margin-bottom:14px}
+.tb-core{color:#30d158;background:rgba(48,209,88,.12);border:1px solid rgba(48,209,88,.25)}
+.tb-learn{color:#ff9f0a;background:rgba(255,159,10,.12);border:1px solid rgba(255,159,10,.25)}
+.t h3{font-size:clamp(25px,2.8vw,38px);letter-spacing:-.035em;line-height:1.1;font-weight:700;max-width:460px}
+.t p{color:var(--mut2);font-size:16px;margin-top:12px;max-width:440px}
 .c4{grid-column:span 4}.c3{grid-column:span 3}.c2{grid-column:span 2}
-.bars{display:flex;align-items:flex-end;gap:12px;height:130px;margin-top:28px}
+.bars{display:flex;align-items:flex-end;gap:12px;height:120px;margin-top:24px}
 .bars i{flex:1;height:var(--h);border-radius:10px;background:var(--g);background-size:600% 100%;background-position:var(--p) 0;transform:scaleY(0);transform-origin:bottom}
-.in .bars i{transform:scaleY(1);transition:transform 1.4s var(--e) var(--d)}
-.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.tags span{font-size:14px;padding:6px 14px;border-radius:980px;background:rgba(255,255,255,.08)}
-.sc{width:100%;height:120px;margin-top:20px}
+.in .bars i{transform:scaleY(1);transition:transform 1.3s var(--e) var(--d)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.tags span{font-size:13px;padding:6px 13px;border-radius:980px;background:rgba(255,255,255,.08)}
+.sc{width:100%;height:116px;margin-top:18px}
 .sc .l{stroke-dasharray:300;stroke-dashoffset:300}.in .sc .l{stroke-dashoffset:0;transition:stroke-dashoffset 2s var(--e) .3s}
 .sc circle{opacity:0;transition:opacity .8s}.in .sc circle{opacity:1}
-.flow{position:relative;height:60px;margin-top:26px}
+.flow{position:relative;height:56px;margin-top:24px}
 .flow::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--line)}
-.flow s{position:absolute;top:50%;width:10px;height:10px;margin-top:-4px;border-radius:50%;background:#64d2ff;box-shadow:0 0 16px #64d2ff;animation:fw 3.2s linear infinite}
-.flow s:nth-child(2){animation-delay:-1.1s;background:#bf5af2;box-shadow:0 0 16px #bf5af2}.flow s:nth-child(3){animation-delay:-2.2s;background:#ff9f0a;box-shadow:0 0 16px #ff9f0a}
+.flow s{position:absolute;top:50%;width:10px;height:10px;margin-top:-4px;border-radius:50%;background:var(--cyan);box-shadow:0 0 16px var(--cyan);animation:fw 3.2s linear infinite}
+.flow s:nth-child(2){animation-delay:-1.1s;background:var(--purple);box-shadow:0 0 16px var(--purple)}
+.flow s:nth-child(3){animation-delay:-2.2s;background:var(--amber);box-shadow:0 0 16px var(--amber)}
 @keyframes fw{from{left:0}to{left:calc(100% - 10px)}}
-.orb{position:absolute;right:-70px;bottom:-70px;width:280px;height:280px;border-radius:50%;background:conic-gradient(from 0deg,#ff9f0a,#ff375f,#bf5af2,#0a84ff,#ff9f0a);filter:blur(38px);opacity:.75;animation:sp 12s linear infinite;z-index:-1}
+.orb{position:absolute;right:-70px;bottom:-70px;width:260px;height:260px;border-radius:50%;background:conic-gradient(from 0deg,#ff9f0a,#ff375f,#bf5af2,#0a84ff,#ff9f0a);filter:blur(38px);opacity:.7;animation:sp 12s linear infinite;z-index:-1}
 @keyframes sp{to{transform:rotate(360deg)}}
 
-/* carousel */
+/* ANALYST INSIGHTS */
+.ins-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.ins-card{background:var(--tile);border:1px solid rgba(255,255,255,.08);border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:12px;transition:transform .4s var(--e),border-color .3s}
+.ins-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.18)}
+.ins-tag{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px}
+.ins-tag i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.ins-card h3{font-size:23px;letter-spacing:-.03em;line-height:1.2}
+.ins-card p{color:var(--mut2);font-size:15.5px;line-height:1.55}
+.ins-foot{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);font-family:var(--mono);font-size:11.5px;color:#d2d2d7}
+
+.fit-strip{margin-top:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:24px;padding:22px 24px}
+.fit-strip div small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.fit-strip div b{font-size:14.5px;font-weight:600;color:var(--fg);line-height:1.35;display:block}
+
+/* PROJECTS CAROUSEL */
 .rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(24px,calc((100vw - 1120px)/2)) 20px;scrollbar-width:none;scroll-padding-left:max(24px,calc((100vw - 1120px)/2))}
 .rail::-webkit-scrollbar{display:none}
-.pj{flex:0 0 min(420px,82vw);height:540px;scroll-snap-align:start;border-radius:34px;padding:36px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:transform .6s var(--e)}
+.pj{flex:0 0 min(410px,84vw);height:510px;scroll-snap-align:start;border-radius:34px;padding:34px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:transform .55s var(--e)}
 .pj:hover{transform:scale(.985)}
-.pj::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-160px;bottom:-160px;background:rgba(255,255,255,.14);filter:blur(2px)}
-.pj small{font-size:14px;font-weight:600;opacity:.8}
-.pj h3{font-size:34px;letter-spacing:-.035em;line-height:1.08;margin:8px 0 14px;font-weight:700}
-.pj p{font-size:17px;line-height:1.4;opacity:.88;max-width:340px}
+.pj::after{content:"";position:absolute;width:400px;height:400px;border-radius:50%;right:-150px;bottom:-150px;background:rgba(255,255,255,.14);filter:blur(2px)}
+.pj small{font-size:12.5px;font-family:var(--mono);letter-spacing:.03em;font-weight:500;opacity:.88;display:block}
+.pj h3{font-size:32px;letter-spacing:-.035em;line-height:1.08;margin:10px 0 14px;font-weight:700}
+.pj p{font-size:16px;line-height:1.45;opacity:.9;max-width:340px}
+.pj .ptags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.pj .ptags em{font-style:normal;font-size:11.5px;padding:4px 10px;border-radius:980px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.22)}
 .pj span{position:relative;z-index:1;font-size:15px;font-weight:600}
-.pj div{position:relative;z-index:1}
-.ctl{display:flex;gap:10px;justify-content:flex-end;padding:0 24px;max-width:1120px;margin:24px auto 0}
-.ctl button{width:44px;height:44px;border-radius:50%;border:none;background:#1d1d1f;color:#fff;font-size:18px;cursor:pointer;transition:.3s}.ctl button:hover{background:#333}
+.pj>div{position:relative;z-index:1}
+.ctl{display:flex;gap:10px;justify-content:flex-end;padding:0 24px;max-width:1120px;margin:20px auto 0}
+.ctl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#1d1d1f;color:#fff;font-size:18px;cursor:pointer;transition:.25s}
+.ctl button:hover{background:#333}
 
-/* experience */
-.ex details{border-top:1px solid var(--line);padding:34px 0}.ex details:last-child{border-bottom:1px solid var(--line)}
-.ex summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:200px 1fr 32px;gap:20px;align-items:baseline}
+/* EXPERIENCE */
+.ex details{border-top:1px solid var(--line);padding:32px 0}
+.ex details:last-child{border-bottom:1px solid var(--line)}
+.ex summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:210px 1fr 32px;gap:20px;align-items:baseline}
 .ex summary::-webkit-details-marker{display:none}
-.ex summary em{font-style:normal;color:var(--mut);font-size:15px}
-.ex summary b{font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;font-weight:700;line-height:1.15}
-.ex summary b small{display:block;font-size:16px;color:var(--mut);font-weight:500;letter-spacing:0;margin-top:4px}
-.ex summary::after{content:"+";font-size:30px;color:var(--mut);transition:transform .5s var(--e);justify-self:end}
+.ex summary em{font-style:normal;color:var(--mut);font-family:var(--mono);font-size:13px}
+.ex summary b{font-size:clamp(22px,2.8vw,32px);letter-spacing:-.03em;font-weight:700;line-height:1.15}
+.ex summary b small{display:block;font-size:15.5px;color:var(--mut2);font-weight:500;letter-spacing:0;margin-top:5px}
+.ex summary::after{content:"+";font-size:28px;color:var(--mut);transition:transform .45s var(--e);justify-self:end}
 .ex details[open] summary::after{transform:rotate(45deg)}
-.ex ul{margin:20px 0 0 220px;color:var(--mut);font-size:18px;max-width:640px;display:grid;gap:8px;padding-left:20px}
+.ex ul{margin:18px 0 0 230px;color:var(--mut2);font-size:16.5px;max-width:680px;display:grid;gap:9px;padding-left:20px;line-height:1.5}
+.ex li strong{color:var(--fg);font-weight:600}
 
-/* certs */
-.cg{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.cc{background:var(--tile);border-radius:34px;padding:40px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .6s var(--e)}
-a.cc:hover{transform:translateY(-6px)}
-.cc h3{font-size:28px;letter-spacing:-.03em;line-height:1.15;font-weight:700}.cc p{color:var(--mut);margin-top:8px}.cc small{color:var(--mut);font-size:14px}
+/* CERTS & EDUCATION */
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cc{background:var(--tile);border:1px solid rgba(255,255,255,.07);border-radius:30px;padding:32px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .5s var(--e),border-color .3s}
+a.cc:hover,.cc:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.18)}
+.cc.feat{background:linear-gradient(155deg,rgba(10,132,255,.22),rgba(191,90,242,.18) 55%,#161617);border-color:rgba(10,132,255,.35)}
+.cc .ckind{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);margin-bottom:10px;display:block}
+.cc h3{font-size:22px;letter-spacing:-.025em;line-height:1.2;font-weight:700}
+.cc p{color:var(--mut2);margin-top:8px;font-size:14.5px;line-height:1.45}
+.cc small{color:var(--mut);font-size:12.5px;font-family:var(--mono);margin-top:16px;display:block}
 
-.end{text-align:center;padding:20vh 0 12vh}
-.end .big{font-size:clamp(52px,11vw,160px)}
-.end .sub{margin:24px auto 36px;max-width:560px}
+/* RESUME DOWNLOAD SECTION */
+.res-card{background:linear-gradient(145deg,#1d1d1f,#121214);border:1px solid var(--line);border-radius:36px;padding:42px;display:grid;grid-template-columns:250px 1fr;gap:42px;align-items:center;position:relative;overflow:hidden}
+.res-card::before{content:"";position:absolute;width:460px;height:460px;right:-180px;top:-200px;background:radial-gradient(circle,rgba(10,132,255,.22),transparent 65%);pointer-events:none}
+.doc-prev{background:#fff;color:#111;border-radius:16px;padding:22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.65);transform:rotate(-2deg);transition:transform .5s var(--e);position:relative}
+.res-card:hover .doc-prev{transform:rotate(0deg) scale(1.02)}
+.doc-prev h4{font-size:13px;letter-spacing:.06em;font-weight:700;color:#111}
+.doc-prev .dsub{font-size:8.5px;color:#0f4c81;margin:2px 0 10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.doc-line{height:4px;border-radius:3px;background:#e5e7eb;margin-bottom:6px}
+.doc-line.hd{background:#0f4c81;height:3px;width:45%;margin:10px 0 6px}
+.doc-line.s{width:70%}.doc-line.m{width:85%}.doc-line.xs{width:52%}
+.doc-tag{position:absolute;bottom:14px;right:14px;font-family:var(--mono);font-size:9px;font-weight:600;padding:3px 7px;border-radius:6px;background:#ff375f;color:#fff;letter-spacing:.04em}
+.res-body{position:relative;z-index:1}
+.res-body h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.04em;line-height:1.08;font-weight:700}
+.res-body p{color:var(--mut2);font-size:16.5px;margin:14px 0 22px;max-width:560px}
+.res-meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.res-meta span{font-family:var(--mono);font-size:11.5px;color:#d2d2d7;padding:6px 12px;border-radius:980px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.res-acts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* CONTACT */
+.end{text-align:center;padding:16vh 0 12vh}
+.end .big{font-size:clamp(50px,10vw,148px)}
+.end .sub{margin:22px auto 34px;max-width:600px}
+.contact-meta{margin-top:20px;font-family:var(--mono);font-size:13px;color:var(--mut2);display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.contact-meta a:hover{color:#fff}
 footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:13px}
-footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}footer a:hover{color:#fff}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a:hover{color:#fff}
 
-@media(max-width:900px){nav .l{display:none}.c4,.c3,.c2{grid-column:span 6}.cg{grid-template-columns:1fr}.ex summary{grid-template-columns:1fr 32px}.ex summary em{grid-column:1/-1}.ex ul{margin-left:0}.t{padding:30px;min-height:320px}}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#fff;color:#000;padding:10px 18px;border-radius:980px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:all .35s var(--e);z-index:100;box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:980px){
+  nav .l{display:none}
+  .kpi-grid,.fit-strip{grid-template-columns:repeat(2,1fr)}
+  .dash-grid,.dash-grid2,.ins-grid{grid-template-columns:1fr}
+  .cg{grid-template-columns:1fr 1fr}
+  .c4,.c3,.c2{grid-column:span 6}
+  .ex summary{grid-template-columns:1fr 32px}
+  .ex summary em{grid-column:1/-1}
+  .ex ul{margin-left:0}
+  .res-card{grid-template-columns:1fr;text-align:center;padding:34px 24px}
+  .doc-prev{max-width:230px;margin:0 auto}
+  .res-body p{margin-inline:auto}
+  .res-meta,.res-acts{justify-content:center}
+}
+@media(max-width:620px){
+  .dash-shell{padding:18px;border-radius:26px}
+  .kpi-grid,.cg,.fit-strip{grid-template-columns:1fr}
+  .srow{grid-template-columns:1fr 94px}
+  .sbar-track{grid-column:1/-1;order:3}
+  .donut-wrap{grid-template-columns:1fr}
+  .wf-steps{grid-template-columns:repeat(2,1fr)}
+  .wf-steps .wf-btn:last-child{grid-column:span 2}
+  .telemetry .trk{display:none}
+  .t{padding:28px;min-height:310px}
+  nav .ghost{display:none}
+}
 .rm #hero{height:auto}.rm .stick{height:100vh}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bars i{transform:none}.sc .l{stroke-dashoffset:0}.sc circle{opacity:1}#st span{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .bars i{transform:none}.sc .l{stroke-dashoffset:0}.sc circle{opacity:1}#st span{opacity:1}
+  .sbar-fill{width:var(--w)}
+}
 </style>
 </head>
-<body>
+<body id="top">
 <nav><div class="w">
   <b>Harshal Jain</b>
-  <div class="l"><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#exp">Internships</a><a href="#certs">Certifications</a></div>
-  <a class="pill" href="#contact">Say hello</a>
+  <div class="l">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#skills">Skills</a>
+    <a href="#insights">Insights</a>
+    <a href="#work">Projects</a>
+    <a href="#exp">Experience</a>
+    <a href="#resume">Resume</a>
+  </div>
+  <div class="nr">
+    <a class="ghost" href="Harshal_Jain_Resume.pdf" download="Harshal_Jain_Resume.pdf">Resume PDF ↓</a>
+    <a class="pill" href="#contact">Say hello</a>
+  </div>
 </div></nav>
 
 <main>
 <!-- Scroll-scrubbed hero -->
 <div id="hero"><div class="stick">
   <canvas id="cv" aria-hidden="true"></canvas>
+  <div class="telemetry">
+    <span id="phaseLabel">PHASE 01 · RAW DATA / NOISE</span>
+    <div class="trk"><span>SIGNAL</span><div class="bar"><i id="sigBar"></i></div><span id="sigPct">0%</span></div>
+  </div>
   <div class="cap"><h2 class="big">Data starts<br>as noise.</h2></div>
   <div class="cap"><h2 class="big">Clean it.<br>Give it structure.</h2></div>
-  <div class="cap"><h2 class="big">Then the signal<br>shows up.</h2></div>
+  <div class="cap"><h2 class="big">Then the insight<br>shows up.</h2></div>
   <div class="cap last">
     <h1 class="big g">Harshal Jain</h1>
-    <p class="sub">Data analyst. Python, SQL, Power BI and Excel today, with machine learning, data engineering and generative AI next.</p>
-    <div class="acts"><a class="btn" href="#work">See my projects</a><a class="btn o" href="#about">About me ›</a></div>
-    <div class="open"><i></i>Open to work in Pune · On-site, hybrid or remote</div>
+    <p class="sub">Data &amp; Business Analyst. Turning raw datasets into KPIs, dashboards, and decisions with Python, Power BI, Advanced Excel, and SQL—while actively building depth in AI, ML &amp; GenAI.</p>
+    <div class="acts">
+      <a class="btn" href="#dashboard">Explore my dashboard</a>
+      <a class="btn sec" href="Harshal_Jain_Resume.pdf" download="Harshal_Jain_Resume.pdf">Download Resume ↓</a>
+      <a class="btn o" href="#work">Projects ›</a>
+    </div>
+    <div class="hero-kpis">
+      <span>Python · Pandas · NumPy</span>
+      <span>Power BI · Advanced Excel</span>
+      <span>SQL · MySQL</span>
+      <span>ICDAI 2026 Presenter</span>
+    </div>
+    <div class="open"><i></i>Open to Data &amp; Business Analyst roles · Pune / Hybrid / Remote</div>
   </div>
-  <div id="hint">Scroll</div>
+  <div id="hint">Scroll to clean the data</div>
 </div></div>
 
 <!-- Statement -->
-<div class="st" id="about"><div class="w"><p id="st">I'm a Computer Science graduate who loves finding patterns in messy data and turning them into dashboards, decisions and models. I'm completing a six-month data analytics internship, and building toward machine learning, data engineering and generative AI.</p></div></div>
+<div class="st" id="about"><div class="w">
+  <p id="st">I'm a Computer Science graduate and Data Analytics Intern focused on turning messy business data into clean pipelines, interactive dashboards, and clear decisions using Python, SQL, Advanced Excel, and Power BI. Alongside core analytics, I know the fundamentals of AI, machine learning, and generative AI—and I'm actively learning and building deeper into them.</p>
+</div></div>
 
-<!-- Skills bento -->
+<!-- INTERACTIVE PROFILE DASHBOARD -->
+<section id="dashboard" style="padding-top:6vh"><div class="w">
+  <div class="hd">
+    <div class="eyebrow"><i></i>Live Profile Dashboard</div>
+    <h2 class="big">My profile, as a dashboard.</h2>
+    <p class="sub">Because a data analyst should present their own career like a dataset. Filter by track, inspect my workflow, and hover any chart to explore.</p>
+  </div>
+
+  <div class="dash-shell rv" id="dashShell">
+    <div class="dash-top">
+      <div class="dash-meta">
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <span class="dash-title">HARSHAL_JAIN_PORTFOLIO.PBIX</span>
+        <span class="dash-badge">● SOURCE: RESUME (2026)</span>
+      </div>
+      <div class="filters" role="tablist" aria-label="Filter skills by domain">
+        <button class="flt active" data-f="all" role="tab" aria-selected="true">All Domains</button>
+        <button class="flt" data-f="core" role="tab" aria-selected="false">Core Analytics</button>
+        <button class="flt" data-f="bi" role="tab" aria-selected="false">BI &amp; Reporting</button>
+        <button class="flt" data-f="ai" role="tab" aria-selected="false">AI / ML (Learning)</button>
+      </div>
+    </div>
+
+    <!-- KPI strip -->
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-lb">Core Toolset</div>
+        <div class="kpi-val c1" data-count="4">0</div>
+        <div class="kpi-sub">Python · Power BI · Excel · SQL</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lb">Internships</div>
+        <div class="kpi-val c2" data-count="3">0</div>
+        <div class="kpi-sub">2 at ScaleFull (Analytics &amp; ML)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lb">Featured Projects</div>
+        <div class="kpi-val c3" data-count="7">0</div>
+        <div class="kpi-sub">Analytics, BI &amp; applied ML</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lb">B.E. CGPA</div>
+        <div class="kpi-val c4" data-float="7.44">0.00</div>
+        <div class="kpi-sub">CS · SPPU (2022–2026) · ICDAI '26</div>
+      </div>
+    </div>
+
+    <!-- Row 1: Skill Bars + Donut -->
+    <div class="dash-grid">
+      <div class="panel">
+        <div class="panel-hd">
+          <h3>Capability Matrix (Honest Readiness)</h3>
+          <span id="filterReadout">SHOWING: ALL 9 CAPABILITIES</span>
+        </div>
+        <div class="sbars" id="skillBars">
+          <div class="srow" data-cat="core">
+            <div class="srow-name">Python<small>Pandas · NumPy</small></div>
+            <div class="sbar-track"><div class="sbar-fill" style="--w:84%;background:linear-gradient(90deg,#0a84ff,#64d2ff)"></div></div>
+            <span class="srow-lvl lvl-core">Hands-on</span>
+          </div>
+          <div class="srow" data-cat="core">
+            <div class="srow-name">EDA &amp; Cleaning<small>Preprocessing · Stats</small></div>
+            <div class="sbar-track"><div class="sbar-fill" style="--w:82%;background:linear-gradient(90deg,#30d158,#64d2ff)"></div></div>
+            <span class="srow-lvl lvl-core">Hands-on</span>
+          </div>
+          <div class="srow" data-cat="bi">
+            <div class="srow-name">Power BI<small>Dashboards · KPIs</small></div>
+            <div class="sbar-track"><div class="sbar-fill" style="--w:78%;background:linear-gradient(90deg,#ff9f0a,#ffd60a)"></div></div>
+            <span class="srow-lvl lvl-core">Hands-on</span>
+          </div>
+          <div class="srow" data-cat="bi">
+            <div class="srow-name">Advanced Excel<small>Analysis · Reporting</small></div>
+            <div class="sbar-track"><div class="sbar-fill" style="--w:80%;background:linear-gradient(90deg,#30d158,#0a84ff)"></div></div>
+            <span class="srow-lvl lvl-core">Hands-on</span>
+          </div>
+          <div class="srow" data-cat="bi">
+            <div class="srow-name">Data Visualization<small>Matplotlib · Seaborn</small></div>
+            <div class="sbar-track"><div class="sbar-fill" style="--w:76%;background:linear-gradient(90deg,#ff375f,#ff9f0a)"></div></div>
+            <span class="srow-lvl lvl-core">Hands-on</span>
+          </div>
+          <div class="srow" data-cat="core bi">
+            <div class="srow-name">SQL &amp; MySQL<small>Queries · Filtering</small></div>
+            <div class="sbar-track"><div class="sbar-fill" style="--w:48%;background:linear-gradient(90deg,#64d2ff,#0a84ff)"></div></div>
+            <span class="srow-lvl lvl-basic">Basic</span>
+          </div>
+          <div class="srow" data-cat="bi">
+            <div class="srow-name">Tableau<small>Visual analytics</small></div>
+            <div class="sbar-track"><div class="sbar-fill" style="--w:44%;background:linear-gradient(90deg,#5e5ce6,#64d2ff)"></div></div>
+            <span class="srow-lvl lvl-basic">Basic</span>
+          </div>
+          <div class="srow" data-cat="ai">
+            <div class="srow-name">Machine Learning<small>Scikit-learn · 5 algos</small></div>
+            <div class="sbar-track"><div class="sbar-fill" style="--w:54%;background:linear-gradient(90deg,#bf5af2,#ff375f)"></div></div>
+            <span class="srow-lvl lvl-learn">Learning</span>
+          </div>
+          <div class="srow" data-cat="ai">
+            <div class="srow-name">GenAI &amp; AI Agents<small>Prompting · Concepts</small></div>
+            <div class="sbar-track"><div class="sbar-fill" style="--w:46%;background:linear-gradient(90deg,#ff9f0a,#bf5af2)"></div></div>
+            <span class="srow-lvl lvl-learn">Learning</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-hd">
+          <h3>Current Focus Mix</h3>
+          <span>REPRESENTATIVE SPLIT</span>
+        </div>
+        <div class="donut-wrap">
+          <div class="donut-box">
+            <svg viewBox="0 0 180 180" aria-label="Focus distribution donut chart">
+              <circle cx="90" cy="90" r="64" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="22"/>
+              <circle class="dseg" data-lbl="Core Analytics" data-val="40%" data-sub="Python · EDA · Cleaning" cx="90" cy="90" r="64" stroke="#0a84ff" stroke-dasharray="160.8 402.1" stroke-dashoffset="0"/>
+              <circle class="dseg" data-lbl="BI & Dashboards" data-val="30%" data-sub="Power BI · Excel · Viz" cx="90" cy="90" r="64" stroke="#ff9f0a" stroke-dasharray="120.6 402.1" stroke-dashoffset="-160.8"/>
+              <circle class="dseg" data-lbl="SQL & ETL" data-val="15%" data-sub="MySQL · Transformation" cx="90" cy="90" r="64" stroke="#30d158" stroke-dasharray="60.3 402.1" stroke-dashoffset="-281.4"/>
+              <circle class="dseg" data-lbl="AI / ML / GenAI" data-val="15%" data-sub="Actively learning" cx="90" cy="90" r="64" stroke="#bf5af2" stroke-dasharray="60.3 402.1" stroke-dashoffset="-341.7"/>
+            </svg>
+            <div class="donut-center">
+              <strong id="dPct">70%</strong>
+              <small id="dLbl">Core Analytics &amp; BI Focus</small>
+            </div>
+          </div>
+          <div class="legend" id="donutLegend">
+            <div class="lg-item active" data-idx="0"><span class="lg-l"><i style="background:#0a84ff"></i>Core Analytics</span><b>40%</b></div>
+            <div class="lg-item" data-idx="1"><span class="lg-l"><i style="background:#ff9f0a"></i>BI &amp; Dashboards</span><b>30%</b></div>
+            <div class="lg-item" data-idx="2"><span class="lg-l"><i style="background:#30d158"></i>SQL &amp; ETL</span><b>15%</b></div>
+            <div class="lg-item" data-idx="3"><span class="lg-l"><i style="background:#bf5af2"></i>AI / ML (Learning)</span><b>15%</b></div>
+          </div>
+        </div>
+        <p style="font-size:12.5px;color:var(--mut);margin-top:16px;line-height:1.45">Primary value sits in <strong style="color:#d2d2d7">Core Analytics + BI (70%)</strong>, reinforced by SQL fundamentals and a growing AI/ML/GenAI layer.</p>
+      </div>
+    </div>
+
+    <!-- Row 2: Interactive Workflow + Learning Trajectory -->
+    <div class="dash-grid2">
+      <div class="panel">
+        <div class="panel-hd">
+          <h3>How I Turn Data Into Decisions</h3>
+          <span>CLICK A STAGE</span>
+        </div>
+        <div class="wf-steps" id="wfSteps">
+          <button class="wf-btn active" data-step="0"><small>01</small><b>Collect</b></button>
+          <button class="wf-btn" data-step="1"><small>02</small><b>Clean</b></button>
+          <button class="wf-btn" data-step="2"><small>03</small><b>Analyze</b></button>
+          <button class="wf-btn" data-step="3"><small>04</small><b>Visualize</b></button>
+          <button class="wf-btn" data-step="4"><small>05</small><b>Advise</b></button>
+        </div>
+        <div class="wf-detail">
+          <p id="wfText">Define the business question and pull structured tables or CSVs—like sales logs, pricing sheets, or historical stock records.</p>
+          <div class="wf-tools" id="wfTools"><span>SQL (Basic)</span><span>MySQL</span><span>Excel</span><span>Business Requirements</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-hd">
+          <h3>Growth Trajectory (2022 → 2026+)</h3>
+          <span>HOVER MILESTONES</span>
+        </div>
+        <svg class="tl-svg" viewBox="0 0 460 155" aria-label="Career and learning trajectory chart">
+          <defs>
+            <linearGradient id="tlGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0a84ff" stop-opacity=".35"/>
+              <stop offset="100%" stop-color="#0a84ff" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="tlLine" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#64d2ff"/>
+              <stop offset="55%" stop-color="#bf5af2"/>
+              <stop offset="100%" stop-color="#ff9f0a"/>
+            </linearGradient>
+          </defs>
+          <g stroke="rgba(255,255,255,.07)" stroke-width="1">
+            <line x1="24" y1="30" x2="436" y2="30"/><line x1="24" y1="75" x2="436" y2="75"/><line x1="24" y1="120" x2="436" y2="120"/>
+          </g>
+          <path d="M30 122 C85 118, 100 98, 130 96 C165 92, 185 80, 215 78 C250 74, 270 58, 305 54 C338 50, 358 34, 388 30 C406 27, 418 24, 430 22 L430 130 L30 130 Z" fill="url(#tlGrad)"/>
+          <path d="M30 122 C85 118, 100 98, 130 96 C165 92, 185 80, 215 78 C250 74, 270 58, 305 54 C338 50, 358 34, 388 30 C406 27, 418 24, 430 22" fill="none" stroke="url(#tlLine)" stroke-width="3" stroke-linecap="round"/>
+          <g fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle" opacity=".6">
+            <text x="30" y="146">2022</text><text x="130" y="146">Jul '24</text><text x="215" y="146">Dec '24</text><text x="305" y="146">Nov '25</text><text x="388" y="146">Aug '26</text><text x="430" y="146">Next</text>
+          </g>
+          <circle class="tl-node" data-t="0" cx="30" cy="122" r="5" fill="#64d2ff"/>
+          <circle class="tl-node" data-t="1" cx="130" cy="96" r="5" fill="#64d2ff"/>
+          <circle class="tl-node" data-t="2" cx="215" cy="78" r="5" fill="#bf5af2"/>
+          <circle class="tl-node" data-t="3" cx="305" cy="54" r="5" fill="#bf5af2"/>
+          <circle class="tl-node" data-t="4" cx="388" cy="30" r="6.5" fill="#ff9f0a" stroke="#000" stroke-width="2"/>
+          <circle class="tl-node" data-t="5" cx="430" cy="22" r="5" fill="#30d158"/>
+        </svg>
+        <div class="tl-info">
+          <b id="tlTitle">ICDAI 2026 Presenter + Data Analytics Intern</b>
+          <span id="tlDate">AUG 2026 – PRESENT</span>
+          <p id="tlDesc">Presenting research at the 4th Intl. Conference on Data Analytics &amp; Insights while running City Tour &amp; E-Commerce analytics at ScaleFull.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="dash-note">BAR LENGTHS INDICATE RELATIVE SELF-ASSESSED READINESS MATCHING RESUME LABELS (HANDS-ON / BASIC / LEARNING).</div>
+  </div>
+</div></section>
+
+<!-- Skills Bento -->
 <section id="skills"><div class="w">
-  <div class="hd"><h2 class="big">What I work with.</h2><p class="sub">The tools I use every day, and the ones I'm growing into.</p></div>
+  <div class="hd">
+    <div class="eyebrow"><i></i>Toolkit</div>
+    <h2 class="big">What I work with.</h2>
+    <p class="sub">Analytics and BI first—with AI, machine learning, and generative AI actively in progress.</p>
+  </div>
   <div class="bento">
-    <div class="t c4 rv"><div><h3>Python, SQL, Excel and Power BI.</h3><p>Clean it, query it, explore it, then turn it into dashboards people can actually use.</p></div>
-      <div><div class="bars"><i style="--h:38%;--p:0%;--d:.1s"></i><i style="--h:55%;--p:15%;--d:.2s"></i><i style="--h:45%;--p:30%;--d:.3s"></i><i style="--h:72%;--p:45%;--d:.4s"></i><i style="--h:60%;--p:60%;--d:.5s"></i><i style="--h:86%;--p:80%;--d:.6s"></i><i style="--h:100%;--p:100%;--d:.7s"></i></div>
-      <div class="tags"><span>Python</span><span>SQL</span><span>Advanced Excel</span><span>Power BI</span><span>EDA</span></div></div></div>
-    <div class="t c2 rv"><div><h3>Machine learning.</h3><p>Regression and Random Forest on real datasets.</p></div>
-      <svg class="sc" viewBox="0 0 200 110"><g fill="#0a84ff"><circle cx="20" cy="88" r="3"/><circle cx="45" cy="70" r="3"/><circle cx="62" cy="82" r="3"/><circle cx="85" cy="55" r="3"/><circle cx="108" cy="62" r="3"/><circle cx="130" cy="38" r="3"/><circle cx="152" cy="46" r="3"/><circle cx="178" cy="18" r="3"/></g><path class="l" d="M10 92 L190 14" stroke="#ff9f0a" stroke-width="2.5" stroke-linecap="round"/></svg></div>
-    <div class="t c3 rv"><div><h3>Data engineering.</h3><p>Learning pipelines, ETL and data modeling to work with data at scale.</p></div>
-      <div class="flow"><s></s><s></s><s></s></div></div>
-    <div class="t c3 rv"><div><h3>Generative AI and agents.</h3><p>Prompt engineering and AI agents, backed by two certifications.</p></div><div class="orb"></div></div>
+    <div class="t c4 rv">
+      <div>
+        <span class="t-badge tb-core">Core Strength · Daily Stack</span>
+        <h3>Python, Power BI, Advanced Excel &amp; SQL.</h3>
+        <p>Clean raw data, run EDA and statistical checks, query MySQL tables, and build KPI dashboards built for business decisions.</p>
+      </div>
+      <div>
+        <div class="bars"><i style="--h:38%;--p:0%;--d:.1s"></i><i style="--h:56%;--p:16%;--d:.2s"></i><i style="--h:48%;--p:32%;--d:.3s"></i><i style="--h:74%;--p:48%;--d:.4s"></i><i style="--h:64%;--p:64%;--d:.5s"></i><i style="--h:88%;--p:82%;--d:.6s"></i><i style="--h:100%;--p:100%;--d:.7s"></i></div>
+        <div class="tags"><span>Python</span><span>Pandas &amp; NumPy</span><span>Power BI</span><span>Advanced Excel</span><span>SQL / MySQL (Basic)</span><span>Tableau (Basic)</span><span>Matplotlib &amp; Seaborn</span></div>
+      </div>
+    </div>
+    <div class="t c2 rv">
+      <div>
+        <span class="t-badge tb-learn">Foundational · Learning</span>
+        <h3>Machine learning.</h3>
+        <p>Compared 5 algorithms (LR, DT, RF, SVR, KNN) using MAE, MSE, RMSE &amp; R². Currently deepening applied ML.</p>
+      </div>
+      <svg class="sc" viewBox="0 0 200 110" aria-hidden="true"><g fill="#0a84ff"><circle cx="20" cy="88" r="3"/><circle cx="45" cy="70" r="3"/><circle cx="62" cy="82" r="3"/><circle cx="85" cy="55" r="3"/><circle cx="108" cy="62" r="3"/><circle cx="130" cy="38" r="3"/><circle cx="152" cy="46" r="3"/><circle cx="178" cy="18" r="3"/></g><path class="l" d="M10 92 L190 14" stroke="#ff9f0a" stroke-width="2.5" stroke-linecap="round"/></svg>
+    </div>
+    <div class="t c3 rv">
+      <div>
+        <span class="t-badge tb-core">Business Analytics · BI</span>
+        <h3>EDA, ETL &amp; KPI reporting.</h3>
+        <p>Data cleaning, preprocessing, transformation, business requirements analysis, pricing trends, margin reviews, and seasonal insight discovery.</p>
+      </div>
+      <div class="flow" aria-hidden="true"><s></s><s></s><s></s></div>
+    </div>
+    <div class="t c3 rv">
+      <div>
+        <span class="t-badge tb-learn">Actively Learning</span>
+        <h3>Generative AI &amp; AI agents.</h3>
+        <p>Grounded in prompt engineering and AI agent workflows through two certifications—building practical fluency alongside analytics.</p>
+      </div>
+      <div class="orb" aria-hidden="true"></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- Analyst Insights Section -->
+<section id="insights" style="padding-top:4vh"><div class="w">
+  <div class="hd">
+    <div class="eyebrow"><i></i>Analyst Memo</div>
+    <h2 class="big">Key insights on what I bring.</h2>
+    <p class="sub">Reading my own resume the way I'd brief a stakeholder—clear findings, honest gaps, and where I create value right away.</p>
+  </div>
+  <div class="ins-grid">
+    <article class="ins-card rv">
+      <span class="ins-tag" style="color:#30d158"><i style="background:#30d158"></i>Finding 01 · Core Signal</span>
+      <h3>Business-ready analytics today.</h3>
+      <p>Hands-on with Python (Pandas, NumPy, Matplotlib, Seaborn), Power BI, and Advanced Excel—supported by foundational SQL/MySQL. Comfortable taking messy tabular data all the way to clean KPIs and executive visuals.</p>
+      <div class="ins-foot">Evidence: ScaleFull Data Analytics Internship · 100 Days of Python</div>
+    </article>
+    <article class="ins-card rv">
+      <span class="ins-tag" style="color:#64d2ff"><i style="background:#64d2ff"></i>Finding 02 · Business Impact Lens</span>
+      <h3>Framed around revenue, cost &amp; customer questions.</h3>
+      <p>My work focuses on practical business levers—pricing trends and cost drivers (City Tour Price Analysis), plus revenue, profit margins, product performance, and purchasing patterns (E-Commerce Sales Analysis).</p>
+      <div class="ins-foot">Deliverables: EDA Notebooks · KPI Tracking · Seasonal Insights</div>
+    </article>
+    <article class="ins-card rv">
+      <span class="ins-tag" style="color:#ff9f0a"><i style="background:#ff9f0a"></i>Finding 03 · Honest Growth Vector</span>
+      <h3>AI, ML &amp; GenAI are secondary—and growing.</h3>
+      <p>I know core ML fundamentals (regression, trees, SVR, KNN, evaluation metrics), real-time computer vision basics, and GenAI/agent concepts. I'm transparent that these are active learning tracks—not claims of senior expertise.</p>
+      <div class="ins-foot">Next up: Deeper SQL · Power BI DAX · Applied ML &amp; GenAI workflows</div>
+    </article>
+    <article class="ins-card rv">
+      <span class="ins-tag" style="color:#bf5af2"><i style="background:#bf5af2"></i>Recommendation · Target Fit</span>
+      <h3>Best deployed as an entry-level Analyst.</h3>
+      <p>Highest immediate ROI in Data Analyst, Business Analyst, BI / Reporting Analyst, or Junior Analytics roles where strong Python/Excel/Power BI execution and structured communication matter from week one.</p>
+      <div class="ins-foot">Standout Signal: Research Paper Presenter · ICDAI 2026</div>
+    </article>
+  </div>
+  <div class="fit-strip">
+    <div><small>Ready Day One</small><b>Data cleaning, EDA, Excel &amp; Power BI dashboards</b></div>
+    <div><small>Business Areas</small><b>Pricing, sales, margins, customer &amp; KPI reporting</b></div>
+    <div><small>Currently Growing</small><b>SQL depth, Tableau, ML modeling &amp; GenAI agents</b></div>
+    <div><small>Availability</small><b>Pune · On-site, hybrid or remote opportunities</b></div>
   </div>
 </div></section>
 
 <!-- Projects -->
-<section id="work" style="padding-bottom:6vh"><div class="w"><div class="hd" style="margin-bottom:48px"><h2 class="big">Things I've built.</h2><p class="sub">Machine learning, data analysis and web projects. All open source on GitHub.</p></div></div>
+<section id="work" style="padding-bottom:6vh"><div class="w">
+  <div class="hd" style="margin-bottom:44px">
+    <div class="eyebrow"><i></i>Selected Work</div>
+    <h2 class="big">Things I've built.</h2>
+    <p class="sub">Analytics case studies, dashboards, EDA notebooks, and applied ML experiments.</p>
+  </div>
+</div>
   <div class="rail" id="rail">
-    <a class="pj" style="background:linear-gradient(155deg,#0a84ff,#5e5ce6)" href="https://github.com/harshaljain978/House-Price-Predictions-Project" target="_blank" rel="noopener"><div><small>Machine learning · Jupyter</small><h3>House price predictions</h3><p>Predicts prices from area, bedrooms and more. Visualizes patterns and compares several ML models.</p></div><span>View on GitHub ›</span></a>
-    <a class="pj" style="background:linear-gradient(155deg,#ff9f0a,#ff375f)" href="https://github.com/harshaljain978/Stock-Price-Predictions-Project" target="_blank" rel="noopener"><div><small>Machine learning · Jupyter</small><h3>Stock price predictions</h3><p>Forecasts one stock from five stocks' 2020 data, using trends, correlations and Random Forest.</p></div><span>View on GitHub ›</span></a>
-    <a class="pj" style="background:linear-gradient(155deg,#bf5af2,#ff375f)" href="https://github.com/harshaljain978/Bill-Generator-Project" target="_blank" rel="noopener"><div><small>Web app · JavaScript</small><h3>Bill generator</h3><p>Creates professional invoices with custom GST, discounts, PDF download and print preview.</p></div><span>View on GitHub ›</span></a>
-    <a class="pj" style="background:linear-gradient(155deg,#64d2ff,#0a84ff)" href="https://github.com/harshaljain978/Data-Analysis-Projects" target="_blank" rel="noopener"><div><small>Analysis · Jupyter</small><h3>Data analysis projects</h3><p>Notebooks that explore and visualize different datasets.</p></div><span>View on GitHub ›</span></a>
-    <a class="pj" style="background:linear-gradient(155deg,#5e5ce6,#2c2c6e)" href="https://github.com/harshaljain978/dataanalatics" target="_blank" rel="noopener"><div><small>Analytics · Jupyter</small><h3>Data analytics</h3><p>Hands-on practice in data cleaning and finding insights.</p></div><span>View on GitHub ›</span></a>
-    <a class="pj" style="background:linear-gradient(155deg,#ff9f0a,#bf5af2)" href="https://github.com/harshaljain978/Meenus-Udaipur" target="_blank" rel="noopener"><div><small>Front end · HTML</small><h3>Meenus Udaipur</h3><p>A website built with HTML.</p></div><span>View on GitHub ›</span></a>
+    <a class="pj" style="background:linear-gradient(155deg,#0a84ff,#0040a8)" href="#contact">
+      <div><small>Business Analytics · Internship</small><h3>City Tour Price Analysis</h3><p>Evaluated pricing trends, cost drivers, and seasonal patterns to uncover opportunities for smarter pricing decisions.</p><div class="ptags"><em>Python</em><em>Pandas</em><em>EDA</em><em>Pricing</em></div></div>
+      <span>Ask for walkthrough ›</span>
+    </a>
+    <a class="pj" style="background:linear-gradient(155deg,#ff9f0a,#ff375f)" href="#contact">
+      <div><small>Sales Analytics · Internship</small><h3>E-Commerce Sales Analysis</h3><p>Analyzed revenue, profit margins, product performance, and customer purchasing behavior using Python and visualizations.</p><div class="ptags"><em>Pandas</em><em>Matplotlib</em><em>Seaborn</em><em>KPIs</em></div></div>
+      <span>Ask for walkthrough ›</span>
+    </a>
+    <a class="pj" style="background:linear-gradient(155deg,#bf5af2,#5e5ce6)" href="https://github.com/harshaljain978/Stock-Price-Predictions-Project" target="_blank" rel="noopener">
+      <div><small>Applied ML · Jupyter</small><h3>Stock Price Predictions</h3><p>Compared 5 ML models (Linear Regression, Decision Tree, Random Forest, SVR, KNN) using MAE, MSE, RMSE, and R².</p><div class="ptags"><em>Scikit-learn</em><em>5 Models</em><em>Metrics</em></div></div>
+      <span>View on GitHub ›</span>
+    </a>
+    <a class="pj" style="background:linear-gradient(155deg,#30d158,#0a84ff)" href="https://github.com/harshaljain978/Data-Analysis-Projects" target="_blank" rel="noopener">
+      <div><small>EDA &amp; Viz · GitHub</small><h3>Data Analysis Projects</h3><p>A collection of Jupyter notebooks exploring real datasets—cleaning anomalies, testing patterns, and plotting clear visuals.</p><div class="ptags"><em>EDA</em><em>Cleaning</em><em>Jupyter</em></div></div>
+      <span>View on GitHub ›</span>
+    </a>
+    <a class="pj" style="background:linear-gradient(155deg,#64d2ff,#0a84ff)" href="https://github.com/harshaljain978/dataanalatics" target="_blank" rel="noopener">
+      <div><small>Practice Lab · GitHub</small><h3>Data Analytics Notebooks</h3><p>Hands-on data preprocessing, transformation, and insight-extraction exercises reinforcing everyday analyst workflows.</p><div class="ptags"><em>NumPy</em><em>Pandas</em><em>Prep</em></div></div>
+      <span>View on GitHub ›</span>
+    </a>
+    <a class="pj" style="background:linear-gradient(155deg,#ff375f,#bf5af2)" href="https://github.com/harshaljain978/House-Price-Predictions-Project" target="_blank" rel="noopener">
+      <div><small>Regression ML · Jupyter</small><h3>House Price Predictions</h3><p>Explores area, bedrooms, and housing features, visualizes correlations, and compares regression models on price prediction.</p><div class="ptags"><em>Regression</em><em>Correlation</em><em>Python</em></div></div>
+      <span>View on GitHub ›</span>
+    </a>
+    <a class="pj" style="background:linear-gradient(155deg,#3a3a5c,#1c1c2e)" href="https://github.com/harshaljain978" target="_blank" rel="noopener">
+      <div><small>Academic Project · 3-Member Team</small><h3>Dual-Mode Expression Interpreter</h3><p>Real-time sign language and facial emotion recognition system using live camera input for improved human-computer interaction.</p><div class="ptags"><em>AI Vision</em><em>Team of 3</em><em>Real-time</em></div></div>
+      <span>See GitHub profile ›</span>
+    </a>
   </div>
   <div class="ctl"><button id="pv" aria-label="Previous project">‹</button><button id="nx" aria-label="Next project">›</button></div>
 </section>
 
-<!-- Internships -->
+<!-- Experience -->
 <section id="exp" class="ex"><div class="w">
-  <div class="hd"><h2 class="big">Internships.</h2></div>
-  <details open><summary><em>Aug 2026 – now</em><b>Data analytics intern<small>ScaleFull Technologies LLP · Pune</small></b></summary>
-    <ul><li>Clean and analyze data with Python and Advanced Excel.</li><li>Query and analyze data with SQL.</li><li>Build interactive dashboards in Power BI.</li><li>Turn findings into insights for data-driven decisions.</li></ul></details>
-  <details><summary><em>Jan – Mar 2025</em><b>Web development intern<small>National Fire Protection and Safety Engineers · Remote</small></b></summary>
-    <ul><li>Built responsive websites with HTML, CSS and JavaScript.</li><li>Handled maintenance, bug fixes and SEO.</li><li>Used GitHub for version control and collaboration.</li></ul></details>
-  <details><summary><em>Dec 2024 – Jan 2025</em><b>Software engineer intern<small>ScaleFull Technologies LLP · AI and ML training</small></b></summary>
-    <ul><li>Trained in Python, artificial intelligence and machine learning.</li><li>Learned core programming concepts and fundamental ML algorithms.</li><li>Applied them in hands-on sessions.</li></ul></details>
+  <div class="hd">
+    <div class="eyebrow"><i></i>Experience</div>
+    <h2 class="big">Internships.</h2>
+  </div>
+  <details open>
+    <summary><em>Aug 2026 – Present</em><b>Data Analytics Intern<small>ScaleFull Technologies LLP · Pune</small></b></summary>
+    <ul>
+      <li>Executed <strong>City Tour Price Analysis</strong> and <strong>E-Commerce Sales Analysis</strong> projects evaluating pricing trends, cost drivers, revenue, profit margins, product performance, and customer purchasing patterns.</li>
+      <li>Used <strong>Python, Pandas, NumPy, Matplotlib, and Seaborn</strong> in Jupyter Notebook for data cleaning, preprocessing, EDA, and visualization.</li>
+      <li>Worked alongside <strong>SQL, Advanced Excel, and Power BI</strong> to uncover seasonal trends and turn findings into business-ready insights.</li>
+    </ul>
+  </details>
+  <details>
+    <summary><em>Dec 2024 – Jan 2025</em><b>Software Engineer Intern<small>ScaleFull Technologies LLP · AI &amp; ML Training</small></b></summary>
+    <ul>
+      <li>Built a <strong>Stock Price Prediction</strong> project using Python and Machine Learning to analyze historical trends and forecast <code>Stock_1</code> prices.</li>
+      <li>Implemented and compared <strong>5 ML algorithms</strong> (Linear Regression, Decision Tree, Random Forest, SVR, and KNN) evaluated via MAE, MSE, RMSE, and R².</li>
+      <li>Completed technical training in Python, AI, and ML covering preprocessing, feature engineering, statistical analysis, and model evaluation.</li>
+    </ul>
+  </details>
+  <details>
+    <summary><em>Jan – Mar 2025</em><b>Web Development Intern<small>National Fire Protection and Safety Engineers · Remote</small></b></summary>
+    <ul>
+      <li>Built and maintained responsive websites using HTML, CSS, and JavaScript.</li>
+      <li>Handled bug fixes, SEO improvements, and collaborative version control on GitHub.</li>
+    </ul>
+  </details>
 </div></section>
 
-<!-- Certifications -->
+<!-- Certifications, Research & Education -->
 <section id="certs" style="padding-top:4vh"><div class="w">
-  <div class="hd"><h2 class="big">Always learning.</h2></div>
+  <div class="hd">
+    <div class="eyebrow"><i></i>Credentials &amp; Education</div>
+    <h2 class="big">Always learning.</h2>
+  </div>
   <div class="cg">
-    <div class="cc"><div><h3>Generative AI and Prompt Engineering</h3><p>Project-based internship · Academy of Skill Development</p></div><small>Issued Jul 2024 · ASD/GEN/DR./52025</small></div>
-    <div class="cc"><div><h3>AI Agents for Beginners</h3><p>Simplilearn</p></div><small>Issued Nov 2025 · ID 9318072</small></div>
-    <div class="cc"><div><h3>B.E. Computational Science</h3><p>Dr. D.Y. Patil Institute of Engineering, Management and Research, Pune</p></div><small>2022 – 2026</small></div>
-    <a class="cc" href="https://www.linkedin.com/in/harshaljain978" target="_blank" rel="noopener"><div><h3>4 more certifications</h3><p>See every license and credential on LinkedIn.</p></div><small style="color:#2997ff">Open LinkedIn ›</small></a>
+    <div class="cc feat">
+      <div><span class="ckind">Research Presentation</span><h3>Certificate of Presenter – ICDAI 2026</h3><p>4th International Conference on Data Analytics and Insights.</p></div>
+      <small>Aug 2026 · Conference Presenter</small>
+    </div>
+    <div class="cc">
+      <div><span class="ckind">Certification</span><h3>100 Days of Code: Python Bootcamp</h3><p>Udemy · Hands-on Python mastery for analytics &amp; automation.</p></div>
+      <small>Issued Nov 2025</small>
+    </div>
+    <div class="cc">
+      <div><span class="ckind">Certification · AI</span><h3>Generative AI &amp; AI Agents for Beginners</h3><p>Simplilearn · Foundations of GenAI and agentic workflows.</p></div>
+      <small>Issued Nov 2025 · ID 9318072</small>
+    </div>
+    <div class="cc">
+      <div><span class="ckind">Internship Cert · AI</span><h3>Generative AI and Prompt Engineering</h3><p>Project-based internship · Academy of Skill Development.</p></div>
+      <small>Issued Jul 2024 · ASD/GEN/DR./52025</small>
+    </div>
+    <div class="cc">
+      <div><span class="ckind">Education · 2022–2026</span><h3>B.E. – Computer Science</h3><p>D.Y. Patil Institute of Engineering, Management &amp; Research, Akurdi · Savitribai Phule Pune University.</p><p style="font-size:12.5px;margin-top:6px;color:var(--mut)">CBSE Class XII: 71.2% · Class X: 81.6%</p></div>
+      <small style="color:#64d2ff">CGPA: 7.44</small>
+    </div>
+    <a class="cc" href="https://www.linkedin.com/in/harshaljain978" target="_blank" rel="noopener">
+      <div><span class="ckind">Full Archive</span><h3>See all credentials</h3><p>View every license, project update, and certification directly on LinkedIn.</p></div>
+      <small style="color:#2997ff">Open LinkedIn ›</small>
+    </a>
+  </div>
+</div></section>
+
+<!-- RESUME DOWNLOAD SECTION -->
+<section id="resume" style="padding-top:4vh"><div class="w">
+  <div class="res-card rv">
+    <div class="doc-prev" aria-hidden="true">
+      <h4>HARSHAL JAIN</h4>
+      <div class="dsub">Aspiring Business &amp; Data Analyst</div>
+      <div class="doc-line m"></div>
+      <div class="doc-line s"></div>
+      <div class="doc-line hd"></div>
+      <div class="doc-line"></div>
+      <div class="doc-line m"></div>
+      <div class="doc-line xs"></div>
+      <div class="doc-line hd"></div>
+      <div class="doc-line"></div>
+      <div class="doc-line s"></div>
+      <div class="doc-line m"></div>
+      <div class="doc-line hd"></div>
+      <div class="doc-line s"></div>
+      <div class="doc-line"></div>
+      <span class="doc-tag">PDF</span>
+    </div>
+    <div class="res-body">
+      <div class="eyebrow"><i></i>Resume</div>
+      <h2>Take the full 1-page resume with you.</h2>
+      <p>Clean, ATS-friendly summary covering my Python, SQL, Power BI &amp; Advanced Excel stack, ScaleFull internships, ICDAI 2026 research presentation, and B.E. Computer Science credentials.</p>
+      <div class="res-meta">
+        <span>1 Page · ATS Friendly</span>
+        <span>Updated 2026</span>
+        <span>Data &amp; Business Analytics</span>
+      </div>
+      <div class="res-acts">
+        <a class="btn" href="Harshal_Jain_Resume.pdf" download="Harshal_Jain_Resume.pdf">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PDF
+        </a>
+        <a class="btn sec" href="Harshal_Jain_Resume.pdf" target="_blank" rel="noopener">Preview in Browser ↗</a>
+        <button class="btn o" type="button" id="copyEmailBtn">Copy email</button>
+      </div>
+    </div>
   </div>
 </div></section>
 
 <!-- Contact -->
 <div class="end" id="contact"><div class="w">
   <h2 class="big g">Let's talk data.</h2>
-  <p class="sub">I'm looking for entry-level roles in data analytics, business analytics and data science.</p>
-  <div class="acts"><a class="btn" href="mailto:your-email@example.com">Email me</a><a class="btn o" href="https://www.linkedin.com/in/harshaljain978" target="_blank" rel="noopener">LinkedIn ›</a><a class="btn o" href="https://github.com/harshaljain978" target="_blank" rel="noopener">GitHub ›</a></div><!-- TODO: put your real email -->
+  <p class="sub">Looking for entry-level Data Analyst, Business Analyst, or BI Reporting roles where I can turn raw numbers into clear decisions.</p>
+  <div class="acts">
+    <a class="btn" href="mailto:harshaljainudaipur11@gmail.com">Email me</a>
+    <a class="btn sec" href="Harshal_Jain_Resume.pdf" download="Harshal_Jain_Resume.pdf">Download Resume</a>
+    <a class="btn o" href="https://www.linkedin.com/in/harshaljain978" target="_blank" rel="noopener">LinkedIn ›</a>
+    <a class="btn o" href="https://github.com/harshaljain978" target="_blank" rel="noopener">GitHub ›</a>
+  </div>
+  <div class="contact-meta">
+    <a href="mailto:harshaljainudaipur11@gmail.com">harshaljainudaipur11@gmail.com</a>
+    <span>·</span>
+    <a href="tel:+917231007376">+91 7231007376</a>
+    <span>·</span>
+    <span>Pune &amp; Udaipur, India</span>
+  </div>
 </div></div>
 </main>
-<footer><div class="w"><span>© 2026 Harshal Jain · Udaipur and Pune, India</span><a href="#top">Back to top</a></div></footer>
+
+<footer><div class="w"><span>© 2026 Harshal Jain · Data &amp; Business Analytics Portfolio</span><a href="#top">Back to top ↑</a></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite">Email copied to clipboard</div>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(rm)document.documentElement.classList.add('rm');
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(rm)document.documentElement.classList.add('rm');
+
+/* --- SCROLL-SCRUBBED HERO CANVAS (same signature animation + live telemetry) --- */
 const hero=$('#hero'),cv=$('#cv'),cx=cv.getContext('2d'),caps=$$('.cap'),hint=$('#hint');
+const phaseLabel=$('#phaseLabel'),sigBar=$('#sigBar'),sigPct=$('#sigPct');
 const R=[[-.1,.27],[.27,.52],[.52,.76],[.76,9]];
 const rnd=s=>{s=Math.sin(s*127.1)*43758.5453;return s-Math.floor(s)},cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sm=x=>x*x*(3-2*x),lp=(a,b,t)=>a+(b-a)*t;
 const N=innerWidth<700?320:600,B=9,HT=[.3,.46,.4,.64,.52,.76,.66,.92,.82];
@@ -214,15 +826,23 @@ const pts=Array.from({length:N},(_,i)=>({sx:rnd(i+1),sy:rnd(i+7.3),ph:rnd(i+3)*6
 let w,h,D,cur=rm?1:0,tgt=rm?1:0;
 function size(){D=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*D;cv.height=h*D;cx.setTransform(D,0,0,D,0,0)}
 addEventListener('resize',size);size();
-function scroll(){const r=hero.getBoundingClientRect();tgt=rm?1:cl(-r.top/(r.height-innerHeight));words()}
-addEventListener('scroll',scroll,{passive:true});
+function onScroll(){const r=hero.getBoundingClientRect();tgt=rm?1:cl(-r.top/(r.height-innerHeight));words()}
+addEventListener('scroll',onScroll,{passive:true});
+
 function frame(t){
   cur+=(tgt-cur)*.085;if(Math.abs(tgt-cur)<.0004)cur=tgt;
   cx.clearRect(0,0,w,h);
   const cw=Math.min(w*.86,980),L=(w-cw)/2,base=h*.9,ch=h*.42,bw=cw/B*.6;
   const a=sm(cl(cur/.36)),b=sm(cl((cur-.42)/.34));
-  cx.strokeStyle=`rgba(255,255,255,${.14*a})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(L,base+12);cx.lineTo(L+cw,base+12);cx.stroke();
-  for(let i=0;i<N;i++){const p=pts[i];
+  // subtle analytical gridlines fading in as data organizes
+  if(a>.02){
+    cx.strokeStyle=`rgba(255,255,255,${.055*a})`;cx.lineWidth=1;cx.setLineDash([4,6]);
+    for(let g=1;g<=3;g++){const gy=base-ch*(g/3.4);cx.beginPath();cx.moveTo(L,gy);cx.lineTo(L+cw,gy);cx.stroke()}
+    cx.setLineDash([]);
+    cx.strokeStyle=`rgba(255,255,255,${.16*a})`;cx.beginPath();cx.moveTo(L,base+12);cx.lineTo(L+cw,base+12);cx.stroke();
+  }
+  for(let i=0;i<N;i++){
+    const p=pts[i];
     const x0=p.sx*w+Math.sin(t*.0005+p.ph)*20,y0=p.sy*h+Math.cos(t*.0004+p.ph)*20;
     const x1=L+(p.b+.5)*cw/B+p.j*bw,y1=base-p.r*HT[p.b]*ch;
     const q=i/(N-1),x2=L+q*cw,y2=base-(.1+.8*Math.pow(q,1.15)+.05*Math.sin(q*14))*ch*1.05+p.n*14;
@@ -230,26 +850,132 @@ function frame(t){
     cx.globalAlpha=lp(.5,1,a);cx.fillStyle=p.c;cx.beginPath();cx.arc(x,y,p.s,0,6.283);cx.fill();
   }
   cx.globalAlpha=1;
-  caps.forEach((el,i)=>{const[s,e]=R[i],i1=cl((cur-s)/.06),o1=i==3?1:cl((e-cur)/.06),o=Math.min(i1,o1);
-    el.style.opacity=o;el.style.transform=`translateY(${(1-i1)*40-(1-o1)*30}px) scale(${.97+.03*o})`;el.style.filter=`blur(${(1-o)*10}px)`;el.style.pointerEvents=o>.6?'auto':'none'});
+  caps.forEach((el,i)=>{
+    const[s,e]=R[i],i1=cl((cur-s)/.06),o1=i==3?1:cl((e-cur)/.06),o=Math.min(i1,o1);
+    el.style.opacity=o;el.style.transform=`translateY(${(1-i1)*40-(1-o1)*30}px) scale(${.97+.03*o})`;
+    el.style.filter=`blur(${(1-o)*10}px)`;el.style.pointerEvents=o>.6?'auto':'none';
+  });
+  const pct=Math.round(cl(cur/.82)*100);
+  if(sigBar)sigBar.style.width=pct+'%';
+  if(sigPct)sigPct.textContent=pct+'%';
+  if(phaseLabel){
+    phaseLabel.textContent=cur<.27?'PHASE 01 · RAW DATA / NOISE':cur<.52?'PHASE 02 · CLEANED & STRUCTURED':cur<.76?'PHASE 03 · TREND / INSIGHT':'PROFILE · SIGNAL ACQUIRED';
+  }
   hint.style.opacity=cur<.03?1:0;
-  requestAnimationFrame(frame)}
+  requestAnimationFrame(frame);
+}
 requestAnimationFrame(frame);
 
-// Statement: words light up as you read
-const st=$('#st');st.innerHTML=st.textContent.split(' ').map(x=>`<span>${x}</span>`).join(' ');const ws=$$('#st span');
-function words(){if(rm)return;const vh=innerHeight;ws.forEach(s=>{const y=s.getBoundingClientRect().top;s.style.opacity=.16+.84*cl((vh*.82-y)/(vh*.3))})}
-scroll();
+/* --- STATEMENT WORD REVEAL --- */
+const st=$('#st');st.innerHTML=st.textContent.split(' ').map(x=>`<span>${x}</span>`).join(' ');
+const ws=$$('#st span');
+function words(){if(rm)return;const vh=innerHeight;ws.forEach(s=>{const y=s.getBoundingClientRect().top;s.style.opacity=.15+.85*cl((vh*.84-y)/(vh*.3))})}
+onScroll();
 
-// Bento reveal + cursor light
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.3});
-$$('.rv').forEach(t=>{io.observe(t);t.addEventListener('pointermove',e=>{const r=t.getBoundingClientRect();t.style.setProperty('--mx',e.clientX-r.left+'px');t.style.setProperty('--my',e.clientY-r.top+'px')})});
+/* --- INTERSECTION REVEAL + BENTO CURSOR SPOTLIGHT + KPI COUNT-UP --- */
+function countUp(el){
+  if(rm){el.textContent=el.dataset.float?Number(el.dataset.float).toFixed(2):el.dataset.count;return}
+  const isFloat=Boolean(el.dataset.float),target=Number(isFloat?el.dataset.float:el.dataset.count),dur=950,start=performance.now();
+  const tick=now=>{
+    const p=cl((now-start)/dur),e=1-Math.pow(1-p,3),v=target*e;
+    el.textContent=isFloat?v.toFixed(2):Math.round(v);
+    if(p<1)requestAnimationFrame(tick);
+  };requestAnimationFrame(tick);
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    e.target.classList.add('in');
+    if(e.target.id==='dashShell')$$('[data-count],[data-float]').forEach(countUp);
+    io.unobserve(e.target);
+  }
+}),{threshold:.22});
+$$('.rv').forEach(t=>{
+  io.observe(t);
+  t.addEventListener('pointermove',e=>{
+    const r=t.getBoundingClientRect();
+    t.style.setProperty('--mx',e.clientX-r.left+'px');
+    t.style.setProperty('--my',e.clientY-r.top+'px');
+  });
+});
 
-// Carousel
+/* --- DASHBOARD FILTERS --- */
+const fltBtns=$$('.flt'),srows=$$('.srow'),filterReadout=$('#filterReadout');
+const fltNames={all:'ALL',core:'CORE ANALYTICS',bi:'BI & REPORTING',ai:'AI / ML (LEARNING)'};
+fltBtns.forEach(b=>b.addEventListener('click',()=>{
+  const f=b.dataset.f;
+  fltBtns.forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-selected',x===b)});
+  let n=0;
+  srows.forEach(r=>{
+    const show=f==='all'||r.dataset.cat.split(' ').includes(f);
+    r.classList.toggle('dim',!show);
+    if(show)n++;
+  });
+  filterReadout.textContent=`SHOWING: ${n} ${fltNames[f]} CAPABILITIES`;
+}));
+
+/* --- INTERACTIVE DONUT --- */
+const segs=$$('.dseg'),lgItems=$$('.lg-item'),dPct=$('#dPct'),dLbl=$('#dLbl');
+function pickSeg(i){
+  segs.forEach((s,idx)=>s.classList.toggle('active',idx===i));
+  lgItems.forEach((l,idx)=>l.classList.toggle('active',idx===i));
+  const s=segs[i];
+  dPct.textContent=s.dataset.val;
+  dLbl.textContent=s.dataset.lbl+' · '+s.dataset.sub;
+}
+segs.forEach((s,i)=>{s.addEventListener('mouseenter',()=>pickSeg(i));s.addEventListener('click',()=>pickSeg(i))});
+lgItems.forEach((l,i)=>{l.addEventListener('mouseenter',()=>pickSeg(i));l.addEventListener('click',()=>pickSeg(i))});
+
+/* --- WORKFLOW STEPPER --- */
+const WF=[
+  {t:'Define the business question and pull structured tables or CSVs—like sales logs, pricing sheets, or historical stock records.',tools:['SQL (Basic)','MySQL','Excel','Business Requirements']},
+  {t:'Handle missing values, fix types, remove duplicates, and transform raw records into analysis-ready datasets.',tools:['Python','Pandas','NumPy','Data Cleaning','ETL']},
+  {t:'Run EDA and statistical checks to uncover distributions, correlations, cost drivers, and seasonal patterns.',tools:['EDA','Statistical Analysis','Jupyter','Hypothesis Checks']},
+  {t:'Translate findings into interactive KPI dashboards and crisp charts that non-technical stakeholders grasp fast.',tools:['Power BI','Advanced Excel','Matplotlib','Seaborn','Tableau (Basic)']},
+  {t:'Summarize clear recommendations—and where helpful, layer foundational ML/AI experiments to explore what comes next.',tools:['KPI Reporting','Decision Insights','Scikit-learn (Learning)','GenAI (Learning)']}
+];
+const wfBtns=$$('.wf-btn'),wfText=$('#wfText'),wfTools=$('#wfTools');
+wfBtns.forEach((b,i)=>b.addEventListener('click',()=>{
+  wfBtns.forEach(x=>x.classList.toggle('active',x===b));
+  wfText.textContent=WF[i].t;
+  wfTools.innerHTML=WF[i].tools.map(x=>`<span>${x}</span>`).join('');
+}));
+
+/* --- TIMELINE HOVER --- */
+const TL=[
+  {title:'Started B.E. Computer Science',date:'2022',desc:'D.Y. Patil Institute of Engineering, Management & Research, Akurdi (SPPU). Built CS & data foundations.'},
+  {title:'GenAI & Prompt Engineering Cert',date:'JUL 2024',desc:'Completed project-based internship with Academy of Skill Development (ID: ASD/GEN/DR./52025).'},
+  {title:'Software Engineer Intern (AI & ML)',date:'DEC 2024 – JAN 2025',desc:'ScaleFull Technologies LLP — built Stock Price Prediction comparing 5 ML models with MAE, MSE, RMSE & R².'},
+  {title:'Python Bootcamp & AI Agents Cert',date:'NOV 2025',desc:'Completed 100 Days of Code: Python (Udemy) and Generative AI & AI Agents for Beginners (Simplilearn).'},
+  {title:'ICDAI 2026 Presenter + Data Analytics Intern',date:'AUG 2026 – PRESENT',desc:'Presenting research at the 4th Intl. Conference on Data Analytics & Insights while running City Tour & E-Commerce analytics at ScaleFull.'},
+  {title:'Target: Full-Time Analyst Role',date:'NEXT',desc:'Seeking Data / Business / BI Analyst roles while growing deeper into SQL, ML, and generative AI workflows.'}
+];
+const tlNodes=$$('.tl-node'),tlTitle=$('#tlTitle'),tlDate=$('#tlDate'),tlDesc=$('#tlDesc');
+function setTl(i){
+  tlNodes.forEach((n,idx)=>{n.setAttribute('r',idx===i?'7':'5');n.setAttribute('stroke',idx===i?'#000':'none');n.setAttribute('stroke-width',idx===i?'2':'0')});
+  tlTitle.textContent=TL[i].title;tlDate.textContent=TL[i].date;tlDesc.textContent=TL[i].desc;
+}
+tlNodes.forEach((n,i)=>{n.addEventListener('mouseenter',()=>setTl(i));n.addEventListener('click',()=>setTl(i))});
+
+/* --- CAROUSEL --- */
 const rail=$('#rail'),step=()=>rail.querySelector('.pj').offsetWidth+20;
-$('#nx').onclick=()=>rail.scrollBy({left:step(),behavior:'smooth'});$('#pv').onclick=()=>rail.scrollBy({left:-step(),behavior:'smooth'});
-// One experience open at a time
+$('#nx').onclick=()=>rail.scrollBy({left:step(),behavior:'smooth'});
+$('#pv').onclick=()=>rail.scrollBy({left:-step(),behavior:'smooth'});
+
+/* --- EXPERIENCE ACCORDION (one open at a time) --- */
 $$('.ex details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('.ex details').forEach(o=>{if(o!==d)o.open=false})}));
+
+/* --- COPY EMAIL TOAST --- */
+const copyBtn=$('#copyEmailBtn'),toast=$('#toast');
+let toastT;
+copyBtn.addEventListener('click',async()=>{
+  const mail='harshaljainudaipur11@gmail.com';
+  try{await navigator.clipboard.writeText(mail)}catch{
+    const a=document.createElement('textarea');a.value=mail;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();
+  }
+  toast.classList.add('show');
+  clearTimeout(toastT);
+  toastT=setTimeout(()=>toast.classList.remove('show'),2200);
+});
 </script>
 </body>
 </html>
