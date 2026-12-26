@@ -10,7 +10,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#010102;--surf:#0b0d12;--surf2:#10131a;--surf-g:rgba(12,15,22,.78);
+  --bg:#000000;--surf:#0b0c10;--surf2:#111319;--surf-g:rgba(16,18,24,.72);
+  --grad:linear-gradient(135deg,#ffffff 12%,#7ae4ff 52%,#b59cff 96%);
+  --grad-warm:linear-gradient(135deg,#ffffff 15%,#ffd28c 55%,#7ae4ff 95%);
   --fg:#f4f6fb;--mut:#8b91a0;--dim:#555b68;
   --line:rgba(255,255,255,.10);--line2:rgba(255,255,255,.20);
   --cyan:#00b7dd;--cyan-s:rgba(0,183,221,.13);
@@ -54,18 +56,39 @@ img{max-width:100%;display:block}
 /* --- REVEALS --- */
 .rv{opacity:0;filter:blur(8px);transform:translateY(22px);transition:opacity 1.3s var(--e) var(--d,0s),filter 1.4s var(--e) var(--d,0s),transform 1.3s var(--e) var(--d,0s);will-change:opacity,transform}
 .rv.in{opacity:1;filter:blur(0);transform:translateY(0)}
-section.blk,footer.blk{position:relative;padding:clamp(76px,10vw,120px) 0}
+section.blk,footer.blk{position:relative;padding:clamp(76px,10vw,120px) 0;scroll-margin-top:76px}
+.grad-txt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad-warm{background:var(--grad-warm);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1,h2,h3,.sh{text-wrap:balance}
+/* Apple-grade subtle specular rim + cursor spotlight on desktop */
+.ov-box,.tile,.pc,.cc,.cur-int,.si,.facts{box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+@media(hover:hover){
+  .ov-box,.pc,.cc,.tile{position:relative}
+  .ov-box::after,.pc::after,.cc::after,.tile::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .45s var(--e);
+    background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(122,228,255,.09),transparent 62%);
+  }
+  .ov-box:hover::after,.pc:hover::after,.cc:hover::after,.tile:hover::after{opacity:1}
+}
+/* Aurora soft depth glow behind Dashboard only */
+#dashboard::after{
+  content:"";position:absolute;top:18%;left:50%;width:min(960px,92vw);height:420px;transform:translateX(-50%);
+  background:radial-gradient(ellipse at 30% 45%,rgba(0,183,221,.10),transparent 60%),radial-gradient(ellipse at 72% 55%,rgba(138,114,255,.09),transparent 62%);
+  filter:blur(48px);pointer-events:none;z-index:-1;
+}
 section.blk::before,footer.blk::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--line);transform:scaleX(0);transform-origin:center;transition:transform 1.8s var(--e)}
 section.blk.in::before,footer.blk.in::before{transform:scaleX(1)}
 
 /* --- TOP CHROME (ALWAYS SHOWS HARSHAL JAIN) --- */
 .chrome{
-  position:fixed;inset:0 0 auto;z-index:65;padding:16px clamp(16px,3.2vw,36px);
+  position:fixed;inset:0 0 auto;z-index:65;padding:15px clamp(16px,3.2vw,36px);
   display:flex;justify-content:space-between;align-items:center;gap:12px;
   font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;
-  color:var(--mut);background:linear-gradient(to bottom,rgba(1,1,2,.78),transparent);
-  transition:opacity 1s var(--e);
+  color:var(--mut);background:rgba(0,0,0,.62);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid rgba(255,255,255,.07);
+  transition:opacity .9s var(--e);
 }
+.top-prog{position:fixed;top:0;left:0;height:2px;width:0%;z-index:70;background:linear-gradient(90deg,var(--cyan),var(--violet),#fff);pointer-events:none;transition:width .08s linear}
 .chrome.hid{opacity:0;pointer-events:none}
 .brand{display:inline-flex;align-items:center;gap:9px;color:var(--fg);font-weight:600;white-space:nowrap}
 .brand i{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulseLive 2.2s infinite}
@@ -92,25 +115,30 @@ section.blk.in::before,footer.blk.in::before{transform:scaleX(1)}
 .dock a:hover,.dock a.on{color:var(--fg);background:rgba(255,255,255,.09)}
 .dock a.on{color:var(--cyan)}
 
-/* --- START GATE (AUDIO UNLOCK, NOT A VIDEO) --- */
+/* --- START GATE: PURE SOLID BLACK, CRISP NAME & SOUND CHOICE --- */
 #gate{
-  position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;
-  background:radial-gradient(circle at 50% 50%,rgba(0,26,38,.3),#010102 68%);
-  transition:opacity 1.5s var(--e),visibility 1.5s;text-align:center;
+  position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:28px;
+  background:#000000;
+  transition:opacity 1.2s var(--e),visibility 1.2s;text-align:center;
 }
 #gate.gone{opacity:0;visibility:hidden;pointer-events:none}
-.gate-name{font-family:var(--disp);font-size:clamp(28px,5vw,52px);font-weight:700;letter-spacing:-.035em;color:var(--fg)}
-.gate-name em{font-style:normal;color:var(--cyan)}
+.gate-name{font-family:var(--disp);font-size:clamp(34px,6.4vw,68px);font-weight:700;letter-spacing:-.045em;line-height:1.02;color:var(--fg)}
+.gate-name em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .gate-sub{font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--mut)}
+.gate-acts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
 .play-btn{
-  margin-top:8px;font-family:var(--mono);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--fg);
-  padding:16px 34px;border:1px solid var(--line2);border-radius:999px;background:rgba(255,255,255,.03);
-  box-shadow:0 0 60px rgba(0,183,221,.10);transition:.35s var(--e);
+  font-family:var(--sans);font-size:14.5px;font-weight:600;letter-spacing:-.01em;color:#000;
+  padding:14px 28px;border:none;border-radius:999px;background:#f5f5f7;
+  box-shadow:0 8px 34px rgba(122,228,255,.16);transition:transform .3s var(--e),background .25s,box-shadow .3s;
 }
-.play-btn:hover{border-color:var(--cyan);background:var(--cyan-s);transform:scale(1.04);box-shadow:0 0 70px rgba(0,183,221,.28)}
-.skip-btn{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);transition:color .25s}
-.skip-btn:hover{color:var(--fg)}
-.gate-hint{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(139,145,160,.6)}
+.play-btn:hover{background:#fff;transform:scale(1.035);box-shadow:0 12px 42px rgba(122,228,255,.28)}
+.skip-btn{
+  font-family:var(--sans);font-size:14px;font-weight:500;color:var(--mut);
+  padding:14px 24px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);
+  transition:color .25s,border-color .25s,background .25s;
+}
+.skip-btn:hover{color:var(--fg);border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.08)}
+.gate-hint{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(139,145,160,.62);max-width:440px;line-height:1.6}
 
 /* --- SCROLL-DRIVEN STORY (#story: Problem -> Noise -> Solution -> MY NAME) --- */
 main{position:relative;z-index:10}
@@ -123,7 +151,14 @@ main{position:relative;z-index:10}
 .beat .k{font-family:var(--mono);font-size:clamp(10px,1.1vw,12px);letter-spacing:.26em;text-transform:uppercase;color:var(--cyan);margin-bottom:16px}
 .beat .k.err{color:var(--red)}.beat .k.ok{color:var(--green)}
 .beat h1,.beat h2{font-family:var(--disp);font-size:clamp(38px,7.8vw,112px);font-weight:700;letter-spacing:-.045em;line-height:.97;max-width:980px}
-.beat h1 em,.beat h2 em{font-style:normal;color:var(--cyan)}
+.beat h1 em,.beat h2 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.touch-only{display:none}
+@media(hover:none),(pointer:coarse){
+  .desk-only{display:none!important}
+  .touch-only{display:inline!important}
+}
+.skip-intro{pointer-events:auto;color:var(--mut);transition:color .25s}
+.skip-intro:hover{color:var(--fg)}
 .beat .rd{color:var(--red)}.beat .gr{color:var(--green)}
 .beat p{font-size:clamp(15px,1.8vw,21px);color:rgba(244,246,251,.70);max-width:650px;margin:20px auto 0;line-height:1.55}
 .beat p strong,.beat p a{color:var(--fg);font-weight:500}
@@ -158,7 +193,7 @@ main{position:relative;z-index:10}
 
 /* --- 01. EXECUTIVE OVERVIEW (4 KPI BOXES) --- */
 .ov-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px}
-.ov-box{padding:22px;border-radius:16px;border:1px solid var(--line);background:var(--surf-g);backdrop-filter:blur(12px);transition:transform .35s var(--e),border-color .3s}
+.ov-box{padding:24px;border-radius:20px;border:1px solid var(--line);background:var(--surf-g);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:transform .4s var(--e),border-color .35s}
 .ov-box:hover{transform:translateY(-3px);border-color:rgba(0,183,221,.45)}
 .ov-box small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
 .ov-box strong{display:block;font-family:var(--disp);font-size:clamp(22px,2.4vw,30px);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:6px}
@@ -166,9 +201,9 @@ main{position:relative;z-index:10}
 
 /* --- 02. BOXY INTERACTIVE DASHBOARD BENTO (OUTSIDE-THE-BOX MID SECTION!) --- */
 .dash-shell{
-  border-radius:24px;border:1px solid var(--line2);background:rgba(8,10,16,.84);
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  padding:clamp(16px,2.6vw,28px);box-shadow:0 36px 100px rgba(0,0,0,.65);
+  border-radius:28px;border:1px solid rgba(255,255,255,.14);background:rgba(10,12,18,.82);
+  backdrop-filter:blur(26px) saturate(150%);-webkit-backdrop-filter:blur(26px) saturate(150%);
+  padding:clamp(18px,2.8vw,30px);box-shadow:0 40px 120px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.09);
 }
 .dash-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:18px;margin-bottom:20px;border-bottom:1px solid var(--line)}
 .dash-id{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -181,7 +216,7 @@ main{position:relative;z-index:10}
 .tab.on{background:var(--fg);color:#040508;border-color:var(--fg);font-weight:600}
 
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
-.tile{position:relative;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.025);padding:20px;overflow:hidden;transition:border-color .3s}
+.tile{position:relative;border-radius:20px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.028);padding:22px;overflow:hidden;transition:border-color .35s}
 .tile:hover{border-color:rgba(255,255,255,.2)}
 .tile::before{content:"";position:absolute;top:0;left:0;width:8px;height:8px;border-top:1px solid rgba(0,183,221,.5);border-left:1px solid rgba(0,183,221,.5);border-top-left-radius:16px;opacity:.5}
 .span-7{grid-column:span 7}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-12{grid-column:span 12}
@@ -303,7 +338,7 @@ table.qt tbody tr:hover{background:rgba(0,183,221,.05)}
 /* --- 05. CLEAN, SIMPLE HUMAN-READABLE SUMMARY (LAST SCROLL!) --- */
 #summary{padding-bottom:130px;background:linear-gradient(to bottom,transparent,rgba(8,10,16,.92) 25%,#07090d)}
 .simple-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:42px;align-items:start}
-.simple-copy h2{font-family:var(--disp);font-size:clamp(30px,4.5vw,48px);font-weight:700;letter-spacing:-.035em;line-height:1.08;margin-bottom:16px}
+.simple-copy h2{font-family:var(--disp);font-size:clamp(32px,4.8vw,52px);font-weight:700;letter-spacing:-.04em;line-height:1.06;margin-bottom:16px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .simple-copy p{font-size:16px;color:rgba(244,246,251,.8);line-height:1.72;margin-bottom:18px}
 .simple-copy ul{padding-left:18px;display:grid;gap:8px;font-size:15px;color:var(--mut);margin-bottom:24px}
 .simple-copy li strong{color:var(--fg);font-weight:500}
@@ -373,12 +408,16 @@ table.qt tbody tr:hover{background:rgba(0,183,221,.05)}
 
 <!-- Start gate: unlocks Web Audio, then YOU control every frame by scrolling -->
 <div id="gate" role="dialog" aria-modal="true" aria-label="Enter Harshal Jain portfolio">
-  <span class="gate-sub">Interactive Data Story · Sound + Scroll</span>
+  <span class="gate-sub">Data &amp; Business Analyst · Pune, India</span>
   <div class="gate-name">Harshal <em>Jain</em></div>
-  <button class="play-btn" id="enterSound" type="button">Enter With Sound</button>
-  <button class="skip-btn" id="enterMuted" type="button">Enter muted</button>
-  <span class="gate-hint">Scroll slowly to drive Problem → Solution → Name · Click anywhere to burst particles</span>
+  <div class="gate-acts">
+    <button class="play-btn" id="enterSound" type="button">Enter with Sound</button>
+    <button class="skip-btn" id="enterMuted" type="button">Continue Muted</button>
+  </div>
+  <span class="gate-hint">Scroll to drive Problem → Solution → Name · Sound unlocks subtle cinema audio</span>
 </div>
+
+<div class="top-prog" id="topProg" aria-hidden="true"></div>
 
 <!-- Persistent Top Bar (your name is always clearly visible!) -->
 <header class="chrome hid" id="chrome">
@@ -447,14 +486,14 @@ table.qt tbody tr:hover{background:rgba(0,183,221,.05)}
           <a class="btn" href="Harshal_Jain_Resume.pdf" download="Harshal_Jain_Resume.pdf">Resume PDF ↓</a>
         </div>
         <div class="fx-bar" aria-label="Interactive particle controls">
-          <span>Granules:</span>
-          <button class="on" data-mode="repel" type="button">Repel</button>
-          <span>/</span>
-          <button data-mode="attract" type="button">Attract</button>
-          <span>/</span>
-          <button data-mode="orbit" type="button">Orbit</button>
-          <span>·</span>
-          <button id="pulseBtn" type="button">Pulse [Space]</button>
+          <span class="desk-only">Granules:</span>
+          <button class="on desk-only" data-mode="repel" type="button">Repel</button>
+          <span class="desk-only">/</span>
+          <button class="desk-only" data-mode="attract" type="button">Attract</button>
+          <span class="desk-only">/</span>
+          <button class="desk-only" data-mode="orbit" type="button">Orbit</button>
+          <span class="desk-only">·</span>
+          <button id="pulseBtn" type="button"><span class="desk-only">Pulse [Space]</span><span class="touch-only">Tap to pulse ✦</span></button>
         </div>
       </div>
 
@@ -462,7 +501,7 @@ table.qt tbody tr:hover{background:rgba(0,183,221,.05)}
 
       <div class="stage-hud">
         <span id="stageLbl">01 // THE PROBLEM · MESSY DATA</span>
-        <div class="stage-prog"><span id="stagePct">00%</span><div class="stage-bar"><i id="stageFill"></i></div></div>
+        <div class="stage-prog"><a class="skip-intro" href="#overview">Skip →</a><span id="stagePct">00%</span><div class="stage-bar"><i id="stageFill"></i></div></div>
       </div>
     </div>
   </section>
@@ -479,7 +518,7 @@ table.qt tbody tr:hover{background:rgba(0,183,221,.05)}
         <div class="ov-box rv" style="--d:.04s"><small>Core Stack</small><strong style="color:var(--cyan)">5 Tools</strong><span>Python, Power BI, Advanced Excel, SQL &amp; Tableau</span></div>
         <div class="ov-box rv" style="--d:.10s"><small>Public Work</small><strong style="color:var(--green)">10 Repos</strong><span>Audit SQL, Airline, E-Commerce, Excel BI &amp; ML</span></div>
         <div class="ov-box rv" style="--d:.16s"><small>Internships</small><strong style="color:var(--amber)">3 Roles</strong><span>Currently Data Analytics Intern @ ScaleFull</span></div>
-        <div class="ov-box rv" style="--d:.22s"><small>Standout Highlight</small><strong style="color:var(--violet)">ICDAI 2026</strong><span>Research Presenter · B.E. CS (7.44 CGPA)</span></div>
+        <div class="ov-box rv" style="--d:.22s"><small>Standout Highlight</small><strong class="grad-warm">ICDAI 2026</strong><span>Research Presenter · B.E. CS (7.44 CGPA)</span></div>
       </div>
     </div>
   </section>
@@ -846,15 +885,26 @@ addEventListener('keydown',e=>{
     else if($('#mBack').classList.contains('open'))closeM();
   }
 });
-document.addEventListener('pointerenter',e=>{if(e.target.closest('a,button,.sk,.rl,.dom,.pc'))SND.hover()},true);
+const isTouch=matchMedia('(hover:none),(pointer:coarse)').matches;
+if(!isTouch){
+  document.addEventListener('pointerenter',e=>{if(e.target.closest('a,button,.sk,.rl,.dom,.pc'))SND.hover()},true);
+  // Subtle Apple glass cursor spotlight on desktop cards
+  document.addEventListener('pointermove',e=>{
+    const card=e.target.closest('.ov-box,.pc,.cc,.tile');
+    if(!card)return;
+    const r=card.getBoundingClientRect();
+    card.style.setProperty('--mx',(e.clientX-r.left)+'px');
+    card.style.setProperty('--my',(e.clientY-r.top)+'px');
+  },{passive:true});
+}
 document.addEventListener('click',e=>{if(e.target.closest('a,button')&&!e.target.closest('#enterSound,#enterMuted,#sndBtn,#pulseBtn'))SND.click()},true);
 
 /* =========================================================
    SCROLL-DRIVEN GRANULES + ORBITAL HALO AROUND "HARSHAL JAIN"
    ========================================================= */
 const fx=$('#fx'),cx=fx.getContext('2d');
-const story=$('#story'),beats=$$('.beat'),cue=$('#cue'),stageLbl=$('#stageLbl'),stagePct=$('#stagePct'),stageFill=$('#stageFill'),dock=$('#dock');
-const N=innerWidth<700?760:2000,B=14,HT=[.22,.36,.3,.54,.44,.72,.58,.86,.68,.95,.76,.88,.62,.78];
+const story=$('#story'),beats=$$('.beat'),cue=$('#cue'),stageLbl=$('#stageLbl'),stagePct=$('#stagePct'),stageFill=$('#stageFill'),dock=$('#dock'),topProg=$('#topProg');
+const N=isTouch?480:(innerWidth<700?680:2000),B=14,HT=[.22,.36,.3,.54,.44,.72,.58,.86,.68,.95,.76,.88,.62,.78];
 const rnd=s=>{s=Math.sin(s*127.1+311.7)*43758.5453;return s-Math.floor(s)};
 let W=innerWidth,H=innerHeight,D=1,ptr={x:-999,y:-999,px:-999,py:-999,spd:0};
 let scrollYNow=0,scrollVel=0,lastSY=0,mode='repel',ripples=[],curP=rm?1:0,tgtP=rm?1:0,lastBeat=-1;
@@ -876,8 +926,26 @@ function burst(x=W/2,y=H/2){
   for(let i=0;i<N;i++){const p=pts[i],dx=p.cx-x,dy=p.cy-y,d=Math.hypot(dx,dy);if(d<360&&d>.1){const f=(1-d/360)*20;p.vx+=dx/d*f;p.vy+=dy/d*f}}
   SND.burst();
 }
-addEventListener('pointermove',e=>{ptr.px=ptr.x;ptr.py=ptr.y;ptr.x=e.clientX;ptr.y=e.clientY;ptr.spd=Math.hypot(ptr.x-ptr.px,ptr.y-ptr.py);if(ptr.spd>30)SND.swirl(ptr.spd)},{passive:true});
-document.addEventListener('click',e=>{if(!e.target.closest('button,a,input,#modal,.dash-shell,.facts')&&$('#gate').classList.contains('gone'))burst(e.clientX,e.clientY)});
+// Desktop: smooth magnetic cursor field. Mobile: clean native scrolling + deliberate quick-tap bursts ONLY!
+if(!isTouch){
+  addEventListener('pointermove',e=>{
+    ptr.px=ptr.x;ptr.py=ptr.y;ptr.x=e.clientX;ptr.y=e.clientY;
+    ptr.spd=Math.hypot(ptr.x-ptr.px,ptr.y-ptr.py);
+    if(ptr.spd>30)SND.swirl(ptr.spd);
+  },{passive:true});
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('button,a,input,#modal,.dash-shell,.facts')&&$('#gate').classList.contains('gone'))burst(e.clientX,e.clientY);
+  });
+}else{
+  let tx0=0,ty0=0;
+  document.addEventListener('touchstart',e=>{if(e.touches.length===1){tx0=e.touches[0].clientX;ty0=e.touches[0].clientY}},{passive:true});
+  document.addEventListener('touchend',e=>{
+    if(!$('#gate').classList.contains('gone')||e.target.closest('button,a,input,#modal,.dash-shell,.facts'))return;
+    const tc=e.changedTouches[0];if(!tc)return;
+    // Ignore scroll drags — only trigger shockwave on crisp quick tap (< 8px move)
+    if(Math.hypot(tc.clientX-tx0,tc.clientY-ty0)<8)burst(tc.clientX,tc.clientY);
+  },{passive:true});
+}
 
 // 4 crisp non-overlapping scroll beats: Problem -> Noise -> Solution -> HARSHAL JAIN
 const RANGES=[[-.05,.22],[.25,.47],[.50,.72],[.75,1.25]];
@@ -888,6 +956,7 @@ function onScroll(){
   const r=story.getBoundingClientRect(),den=Math.max(1,r.height-innerHeight);
   tgtP=rm?1:cl(-r.top/den);
   const pp=cl(scrollYNow/Math.max(1,document.documentElement.scrollHeight-innerHeight));
+  if(topProg)topProg.style.width=(pp*100).toFixed(1)+'%';
   SND.updateScroll(tgtP,pp,Math.abs(scrollVel));
   const bi=tgtP<.24?0:tgtP<.49?1:tgtP<.74?2:3;
   if(bi!==lastBeat&&lastBeat!==-1)SND.beatCue(bi);
@@ -1216,11 +1285,13 @@ $$('.pc').forEach(c=>c.addEventListener('click',()=>openM(PROJECTS[+c.dataset.i]
 $('#mX').addEventListener('click',closeM);
 mBack.addEventListener('click',e=>{if(e.target===mBack)closeM()});
 
-const toast=$('#toast');let tT;
-$('#copyBtn').addEventListener('click',async()=>{
+const toast=$('#toast'),copyBtn=$('#copyBtn');let tT;
+copyBtn.addEventListener('click',async()=>{
   const m='harshaljainudaipur11@gmail.com';
   try{await navigator.clipboard.writeText(m)}catch{const a=document.createElement('textarea');a.value=m;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
-  SND.chime(587.33);toast.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>toast.classList.remove('show'),2400);
+  SND.chime(587.33);toast.classList.add('show');
+  copyBtn.textContent='✓ Copied';
+  clearTimeout(tT);tT=setTimeout(()=>{toast.classList.remove('show');copyBtn.textContent='Copy Email'},2400);
 });
 
 const rvObs=new IntersectionObserver(es=>es.forEach(e=>{
