@@ -64,7 +64,7 @@ img{max-width:100%;display:block}
 /* --- REVEALS --- */
 .rv{opacity:0;filter:blur(8px);transform:translateY(22px);transition:opacity 1.3s var(--e) var(--d,0s),filter 1.4s var(--e) var(--d,0s),transform 1.3s var(--e) var(--d,0s);will-change:opacity,transform}
 .rv.in{opacity:1;filter:blur(0);transform:translateY(0)}
-section.blk,footer.blk{position:relative;padding:clamp(76px,10vw,120px) 0;scroll-margin-top:76px}
+section.blk,footer.blk{position:relative;padding:clamp(92px,11.5vw,146px) 0;scroll-margin-top:76px}
 .grad-txt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .grad-warm{background:var(--grad-warm);-webkit-background-clip:text;background-clip:text;color:transparent}
 h1,h2,h3,.sh{text-wrap:balance}
@@ -150,7 +150,7 @@ section.blk.in::before,footer.blk.in::before{transform:scaleX(1)}
 
 /* --- SCROLL-DRIVEN STORY (#story: Problem -> Noise -> Solution -> MY NAME) --- */
 main{position:relative;z-index:10}
-#story{height:390vh;position:relative}
+#story{height:440vh;position:relative}
 .stick{position:sticky;top:0;height:100vh;height:100svh;width:100%;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .beat{
   position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -352,7 +352,7 @@ table.qt tbody tr:hover{background:rgba(0,183,221,.05)}
 .sl-btns button:hover{border-color:var(--cyan);background:var(--cyan-s);color:var(--cyan)}
 
 /* --- SHOWSTOPPER: SCROLL-DRIVEN ROADMAP WITH GRANULATED WALKING BOY --- */
-#roadmap{height:420vh;position:relative;padding:0}
+#roadmap{height:480vh;position:relative;padding:0}
 .road-stick{
   position:sticky;top:0;height:100vh;height:100svh;width:100%;overflow:hidden;
   display:flex;flex-direction:column;justify-content:space-between;
@@ -527,35 +527,27 @@ table.qt tbody tr:hover{background:rgba(0,183,221,.05)}
       <div class="beat" data-b="0">
         <span class="k err">01 // The Problem</span>
         <h2>Data is <span class="rd">messy</span>.</h2>
-        <p>Duplicates. Missing values. Scattered spreadsheets. Decisions made in the dark cost businesses revenue, margin, and time.</p>
       </div>
 
       <!-- Beat 1: Inside the Noise -->
       <div class="beat" data-b="1">
         <span class="k">02 // Inside The Noise</span>
-        <h2>Every mess hides<br>a signal.</h2>
-        <p>More charts on broken data won’t fix anything. You need clean structure, verified logic, and the right business question.</p>
+        <h2>Noise hides<br>the signal.</h2>
       </div>
 
       <!-- Beat 2: The Solution -->
       <div class="beat" data-b="2">
         <span class="k ok">03 // The Solution</span>
-        <h2>A <span class="gr">Data Analyst</span>.</h2>
-        <p>Clean the noise. Query the truth. Turn raw rows into revenue clarity, KPI dashboards, and confident action.</p>
+        <h2>You need a<br><span class="gr">Data Analyst</span>.</h2>
       </div>
 
-      <!-- Beat 3: MY NAME — UNMISTAKABLE, CRYSTAL SHARP, ZERO OVERLAP! -->
+      <!-- Beat 3: MY NAME -->
       <div class="beat" data-b="3">
         <span class="k">04 // Who I Am · Pune, India <span class="blink">_</span></span>
-        <h1>Harshal <em>Jain</em></h1>
+        <h1>I’m Harshal <em>Jain</em>.</h1>
         <div class="cine-line"></div>
-        <p>
-          <strong>Data &amp; Business Analyst</strong> at <strong>ScaleFull Technologies</strong>.
-          Working daily with <strong>Python</strong>, <strong>SQL (MySQL 8.0)</strong>, <strong>Power BI</strong>, <strong>Advanced Excel</strong> &amp; <strong>Tableau</strong>—growing into ML, AI agents &amp; LangChain.
-        </p>
         <div class="name-acts">
-          <a class="btn primary" href="#overview">See Overview ↓</a>
-          <a class="btn" href="#dashboard">Open Dashboard</a>
+          <a class="btn primary" href="#overview">Start Story ↓</a>
           <a class="btn" href="Harshal_Jain_Resume.pdf" download="Harshal_Jain_Resume.pdf">Resume PDF ↓</a>
         </div>
         <div class="fx-bar" aria-label="Interactive particle controls">
@@ -585,8 +577,8 @@ table.qt tbody tr:hover{background:rgba(0,183,221,.05)}
   <section class="blk" id="overview">
     <div class="w">
       <div class="idx rv"><b>Overview</b><span>At a glance</span></div>
-      <h2 class="sh rv">Turning raw data into clear decisions.</h2>
-      <p class="sd rv">CS graduate &amp; Data Analytics Intern at ScaleFull, Pune. Core analytics ready day one—ML, GenAI &amp; LangChain growing.</p>
+      <h2 class="sh rv">I turn raw data into decisions.</h2>
+      <p class="sd rv">ScaleFull Data Analytics Intern · Pune · ML &amp; GenAI growing.</p>
       <div class="ov-grid">
         <div class="ov-box rv" style="--d:.04s"><small>Core Stack</small><strong style="color:var(--cyan)">5 Tools</strong><span>Python, Power BI, Advanced Excel, SQL &amp; Tableau</span></div>
         <div class="ov-box rv" style="--d:.10s"><small>Public Work</small><strong style="color:var(--green)">10 Repos</strong><span>Audit SQL, Airline, E-Commerce, Excel BI &amp; ML</span></div>
@@ -602,8 +594,8 @@ table.qt tbody tr:hover{background:rgba(0,183,221,.05)}
   <section class="blk" id="dashboard">
     <div class="w">
       <div class="idx rv"><b>Interactive Dashboard</b><span>Profile as a BI view</span></div>
-      <h2 class="sh rv">Skills. Workflow. Live SQL.</h2>
-      <p class="sd rv">Tap tabs or hover bars to inspect everything interactively.</p>
+      <h2 class="sh rv">Python. SQL. Power BI. Excel.</h2>
+      <p class="sd rv">My stack at a glance — simplified.</p>
 
       <div class="dash-shell rv" id="dashShell">
         <div class="dash-top">
@@ -649,30 +641,7 @@ table.qt tbody tr:hover{background:rgba(0,183,221,.05)}
             </div>
           </div>
 
-          <!-- Tile 3: Workflow Pipeline -->
-          <div class="tile span-6">
-            <div class="t-hd"><h3>How I Solve Data Problems</h3><span>Click a stage</span></div>
-            <div class="pipe-btns" id="pipeBtns">
-              <button class="pb on" data-s="0" type="button"><small>01</small><b>Collect</b></button>
-              <button class="pb" data-s="1" type="button"><small>02</small><b>Clean</b></button>
-              <button class="pb" data-s="2" type="button"><small>03</small><b>Query</b></button>
-              <button class="pb" data-s="3" type="button"><small>04</small><b>Build BI</b></button>
-              <button class="pb" data-s="4" type="button"><small>05</small><b>Advise</b></button>
-            </div>
-            <div class="pipe-track" aria-hidden="true"><s></s></div>
-            <div class="pipe-out">
-              <p id="pipeTxt">Define the business question and load raw tables, Excel workbooks, or CSVs cleanly into Python or MySQL 8.0.</p>
-              <div class="chips" id="pipeTags"><em>Business Question</em><em>MySQL 8.0</em><em>CSV / Excel</em></div>
-            </div>
-          </div>
-
-          <!-- Tile 4: Business Problems Covered -->
-          <div class="tile span-6">
-            <div class="t-hd"><h3>Business Problems Covered</h3><span>Across 10 repos</span></div>
-            <div class="dom-list" id="domList"></div>
-          </div>
-
-          <!-- Tile 5: Unique Non-Duplicate SQL Snapshot -->
+          <!-- Simplified SQL Snapshot -->
           <div class="tile span-12">
             <div class="t-hd">
               <h3>Quick SQL Snapshot <span style="margin-left:8px;color:var(--cyan)">(No repeats)</span></h3>
@@ -696,8 +665,8 @@ table.qt tbody tr:hover{background:rgba(0,183,221,.05)}
   <section class="blk" id="work">
     <div class="w">
       <div class="idx rv"><b>Projects</b><span id="wkCount">10 verified items</span></div>
-      <h2 class="sh rv">What I’ve built.</h2>
-      <p class="sd rv">Slide horizontally and click any card to open the full case study.</p>
+      <h2 class="sh rv">Ten shipped projects. One flow.</h2>
+      <p class="sd rv">Slide to browse. Click any card for full details.</p>
 
       <!-- Compact 5-step process strip -->
       <div class="how-strip rv">
@@ -761,7 +730,7 @@ table.qt tbody tr:hover{background:rgba(0,183,221,.05)}
   <section class="blk" id="experience">
     <div class="w">
       <div class="idx rv"><b>Experience &amp; Credentials</b><span>Internships · Research · Education</span></div>
-      <h2 class="sh rv">Where I’ve worked &amp; learned.</h2>
+      <h2 class="sh rv">Analyst today. Builder always.</h2>
 
       <!-- Current Internship (Detailed) -->
       <article class="cur-int rv">
@@ -811,7 +780,7 @@ table.qt tbody tr:hover{background:rgba(0,183,221,.05)}
       <div class="idx rv"><b>Simple Summary</b><span>Plain-English Overview</span></div>
       <div class="simple-wrap">
         <div class="simple-copy rv">
-          <h2 class="rv">In simple words.</h2>
+          <h2 class="rv">Ready to solve your data problems.</h2>
           <p>I’m <strong>Harshal Jain</strong>, a Data Analyst in Pune. I clean messy data and turn it into clear SQL queries, Excel reports, and Power BI dashboards.</p>
           <ul>
             <li><strong>Ready now:</strong> Python, SQL, Power BI, Advanced Excel &amp; Tableau.</li>
@@ -1123,7 +1092,7 @@ addEventListener('keydown',e=>{
 });
 
 (function loop(t){
-  curP+=(tgtP-curP)*.075;if(Math.abs(tgtP-curP)<.0003)curP=tgtP;
+  curP+=(tgtP-curP)*.058;if(Math.abs(tgtP-curP)<.0003)curP=tgtP;
   scrollVel*=.92;cx.clearRect(0,0,W,H);
 
   // Cleanly dim particles slightly when scrolled into boxy dashboard / summary for sharp readability
@@ -1245,34 +1214,6 @@ function pickRing(i){
   $('#rPct').textContent=RING[i][0];$('#rLbl').textContent=RING[i][1];SND.note([392,440,523.25,659.25][i],.32,false);
 }
 $$('.rseg,.rl').forEach(el=>{const i=+el.dataset.i;el.addEventListener('mouseenter',()=>pickRing(i));el.addEventListener('click',()=>pickRing(i))});
-
-const PIPE=[
-  ['Define the business question and load raw tables, Excel workbooks, or CSVs cleanly into Python or MySQL 8.0.',['Business Question','MySQL 8.0','CSV / Excel']],
-  ['Fix nulls, duplicates, invalid dates, and revenue/accounting reconciliations before a single chart is built.',['Python','Pandas','Decimal','Data Quality']],
-  ['Run exploratory checks, SQL CTEs/window functions, cost-driver breakdowns, and seasonal pattern scans.',['CTEs / ROW_NUMBER()','EDA','NumPy','Stats']],
-  ['Translate verified tables into clean Excel Pivot dashboards, Power BI DAX models, or Tableau Public visuals.',['Power BI · DAX','Advanced Excel','Tableau','Seaborn']],
-  ['Deliver short, honest recommendations—clearly separating confirmed insights from future ML/GenAI ideas.',['KPI Insights','Storytelling','ML (Growing)']]
-];
-$$('#pipeBtns .pb').forEach((b,i)=>b.addEventListener('click',()=>{
-  $$('#pipeBtns .pb').forEach(x=>x.classList.toggle('on',x===b));
-  $('#pipeTxt').textContent=PIPE[i][0];$('#pipeTags').innerHTML=PIPE[i][1].map(t=>`<em>${t}</em>`).join('');
-  SND.note(330+i*70,.28,false);
-}));
-
-const DOMAINS=[
-  ['Sales & Margins',92,'E-Comm · Air','#00b7dd'],
-  ['Pricing & Cost Drivers',84,'Tour · Air','#60a06e'],
-  ['KPI Dashboards',88,'Excel · BI','#f0a83a'],
-  ['Audit & Data Quality',78,'ERP GL · SQL','#ee343b'],
-  ['ML Baselines',56,'Stock · House','#8a72ff'],
-  ['AI Vision & Tools',48,'ICDAI · Web','#8a72ff']
-];
-$('#domList').innerHTML=DOMAINS.map(([l,w,t,c],i)=>`
-  <div class="dom" data-f="${280+w*4}">
-    <span>${l}</span><div class="track"><div class="fill" style="--w:${w}%;--c:${c};--sd:${(i*.08).toFixed(2)}s"></div></div><b>${t}</b>
-  </div>
-`).join('');
-$$('.dom').forEach(el=>el.addEventListener('mouseenter',()=>SND.note(+el.dataset.f,.26,false)));
 
 const QS={
   readiness:{
@@ -1520,12 +1461,12 @@ function drawGranulatedBoy(x,y,phase,dir,t){
   // Gentle dwell curve: slows down at each of the 6 milestones so users never miss one!
   const steps=ROAD_MS.length-1;
   const seg=roadP*steps,idx=Math.min(steps-1,Math.floor(seg)),frac=seg-idx;
-  const easedFrac=frac<.18?0:frac>.82?1:sm((frac-.18)/.64);
+  const easedFrac=frac<.22?0:frac>.78?1:sm((frac-.22)/.56);
   const targetCur=(idx+easedFrac)/steps;
   const delta=targetCur-roadCur;
   if(Math.abs(delta)>.0004)boyDir=delta>0?1:-1;
-  roadCur+=delta*.065;
-  walkDist+=Math.abs(delta)*48;
+  roadCur+=delta*.052;
+  walkDist+=Math.abs(delta)*52;
 
   // Footstep audio tick & dust puff on each stride!
   const stepSign=Math.sin(walkDist)>=0?1:-1;
@@ -1643,7 +1584,7 @@ copyBtn.addEventListener('click',async()=>{
 
 const rvObs=new IntersectionObserver(es=>es.forEach(e=>{
   if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}
-}),{threshold:.1,rootMargin:'0px 0px -30px 0px'});
+}),{threshold:.2,rootMargin:'0px 0px -45px 0px'});
 $$('section.blk, footer.blk, .rv').forEach(el=>rvObs.observe(el));
 </script>
 </body>
