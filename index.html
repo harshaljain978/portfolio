@@ -10,16 +10,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#000000;--surf:#0b0c10;--surf2:#111319;--surf-g:rgba(16,18,24,.72);
+  --bg:#060912;--surf:#0d1322;--surf2:#131b2f;--surf-g:rgba(20,28,48,.66);
   --grad:linear-gradient(135deg,#ffffff 12%,#7ae4ff 52%,#b59cff 96%);
   --grad-warm:linear-gradient(135deg,#ffffff 15%,#ffd28c 55%,#7ae4ff 95%);
-  --fg:#f4f6fb;--mut:#8b91a0;--dim:#555b68;
-  --line:rgba(255,255,255,.10);--line2:rgba(255,255,255,.20);
-  --cyan:#00b7dd;--cyan-s:rgba(0,183,221,.13);
-  --red:#ee343b;--red-s:rgba(238,52,59,.13);
-  --green:#60a06e;--green-s:rgba(96,160,110,.14);
-  --violet:#8a72ff;--violet-s:rgba(138,114,255,.14);
-  --amber:#f0a83a;--amber-s:rgba(240,168,58,.14);
+  --fg:#f5f7fc;--mut:#9aa4b8;--dim:#667085;
+  --line:rgba(160,196,255,.12);--line2:rgba(160,196,255,.24);
+  --cyan:#22c9ea;--cyan-s:rgba(34,201,234,.15);
+  --red:#f24c54;--red-s:rgba(242,76,84,.15);
+  --green:#52be7a;--green-s:rgba(82,190,122,.16);
+  --violet:#9b86ff;--violet-s:rgba(155,134,255,.16);
+  --amber:#f5b44b;--amber-s:rgba(245,180,75,.16);
   --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
   --disp:"Space Grotesk","Inter",system-ui,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -27,7 +27,15 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;color-scheme:dark;background:var(--bg);-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh}
+body{
+  background:
+    radial-gradient(ellipse 90% 55% at 18% 12%,rgba(34,201,234,.11),transparent 60%),
+    radial-gradient(ellipse 75% 50% at 86% 28%,rgba(155,134,255,.10),transparent 62%),
+    radial-gradient(ellipse 80% 55% at 50% 72%,rgba(82,190,122,.07),transparent 65%),
+    linear-gradient(180deg,#050811 0%,#091122 38%,#0c1326 70%,#080d18 100%);
+  background-attachment:fixed;
+  color:var(--fg);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh
+}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
 img{max-width:100%;display:block}
@@ -216,10 +224,16 @@ main{position:relative;z-index:10}
 .ov-box span{font-size:12.5px;color:var(--mut)}
 
 /* --- 02. BOXY INTERACTIVE DASHBOARD BENTO (OUTSIDE-THE-BOX MID SECTION!) --- */
+/* Subtle dimensional section washes so scrolling never feels flat pitch black */
+#overview{background:radial-gradient(ellipse 75% 80% at 80% 35%,rgba(34,201,234,.08),transparent 68%)}
+#work{background:radial-gradient(ellipse 70% 75% at 15% 45%,rgba(245,180,75,.07),transparent 68%)}
+#experience{background:radial-gradient(ellipse 75% 80% at 82% 40%,rgba(82,190,122,.08),transparent 68%)}
+#summary{background:linear-gradient(180deg,rgba(12,19,38,.45),rgba(16,24,44,.88) 45%,#0b1222)!important}
+
 .dash-shell{
-  border-radius:28px;border:1px solid rgba(255,255,255,.14);background:rgba(10,12,18,.82);
+  border-radius:28px;border:1px solid rgba(160,196,255,.20);background:linear-gradient(160deg,rgba(18,26,46,.82),rgba(10,15,28,.88));
   backdrop-filter:blur(26px) saturate(150%);-webkit-backdrop-filter:blur(26px) saturate(150%);
-  padding:clamp(18px,2.8vw,30px);box-shadow:0 40px 120px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.09);
+  padding:clamp(18px,2.8vw,30px);box-shadow:0 40px 120px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.11);
 }
 .dash-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:18px;margin-bottom:20px;border-bottom:1px solid var(--line)}
 .dash-id{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -240,15 +254,24 @@ main{position:relative;z-index:10}
 .t-hd h3{font-family:var(--disp);font-size:16px;font-weight:600;letter-spacing:-.01em}
 .t-hd span{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
 
-/* Skills bars */
-.sk-list{display:grid;gap:11px}
-.sk{display:grid;grid-template-columns:minmax(108px,148px) 1fr 76px;gap:10px;align-items:center;transition:opacity .25s;cursor:pointer}
+/* Compact 2-column capability grid (half the height, zero bloat!) */
+.sk-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.sk{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;border:1px solid rgba(160,196,255,.10);background:rgba(255,255,255,.028);transition:opacity .25s,border-color .25s,background .25s;cursor:pointer}
+.sk:hover{border-color:rgba(122,228,255,.35);background:rgba(34,201,234,.06)}
 .sk.dim{opacity:.2}
-.sk-n{font-size:12.5px;font-weight:500}.sk-n small{display:block;font-family:var(--mono);font-size:9.5px;color:var(--dim)}
-.track{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
-.fill{height:100%;width:0;border-radius:999px;background:var(--c,var(--cyan));transition:width 1.3s var(--e) var(--sd,0s)}
+.sk-top{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.sk-n{font-size:12.5px;font-weight:600;color:var(--fg)}
+.sk-l{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);white-space:nowrap}
+.track{height:4px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden}
+.fill{height:100%;width:0;border-radius:999px;background:var(--c,var(--cyan));transition:width 1.2s var(--e) var(--sd,0s)}
 .in .fill{width:var(--w)}
-.sk-l{font-family:var(--mono);font-size:9.5px;text-align:right;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+/* Compact unique SQL insight cards */
+.qi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.qi-card{padding:12px 14px;border-radius:12px;border:1px solid rgba(160,196,255,.12);background:rgba(8,14,26,.55)}
+.qi-card small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--cyan);margin-bottom:4px}
+.qi-card b{display:block;font-family:var(--disp);font-size:17px;font-weight:600;letter-spacing:-.02em;color:var(--fg)}
+.qi-card span{display:block;font-size:11.5px;color:var(--mut);margin-top:2px;line-height:1.4}
+@media(max-width:560px){.sk-list{grid-template-columns:1fr}}
 
 /* Focus Ring */
 .ring-wrap{display:flex;flex-direction:column;align-items:center;gap:16px}
@@ -333,7 +356,7 @@ table.qt tbody tr:hover{background:rgba(0,183,221,.05)}
 .road-stick{
   position:sticky;top:0;height:100vh;height:100svh;width:100%;overflow:hidden;
   display:flex;flex-direction:column;justify-content:space-between;
-  background:radial-gradient(ellipse at 50% 62%,rgba(0,183,221,.09),rgba(138,114,255,.04) 42%,transparent 72%),#000;
+  background:radial-gradient(ellipse 85% 58% at 50% 60%,rgba(34,201,234,.14),rgba(110,88,220,.08) 44%,#070c18 82%);
 }
 #roadCv{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
 .road-head{
@@ -649,18 +672,18 @@ table.qt tbody tr:hover{background:rgba(0,183,221,.05)}
             <div class="dom-list" id="domList"></div>
           </div>
 
-          <!-- Tile 5: Live Query Sandbox -->
+          <!-- Tile 5: Unique Non-Duplicate SQL Snapshot -->
           <div class="tile span-12">
             <div class="t-hd">
-              <h3>Interactive SQL Preview</h3>
+              <h3>Quick SQL Snapshot <span style="margin-left:8px;color:var(--cyan)">(No repeats)</span></h3>
               <div class="tabs">
-                <button class="tab qt-btn on" data-q="projects" type="button">top_projects</button>
-                <button class="tab qt-btn" data-q="internships" type="button">internships</button>
-                <button class="tab qt-btn" data-q="creds" type="button">credentials</button>
+                <button class="tab qt-btn on" data-q="readiness" type="button">readiness</button>
+                <button class="tab qt-btn" data-q="impact" type="button">value_areas</button>
+                <button class="tab qt-btn" data-q="audit" type="button">erp_sql_checks</button>
               </div>
             </div>
             <div class="sql-code" id="sqlCode"></div>
-            <div class="tbl-wrap"><table class="qt"><thead id="qHead"></thead><tbody id="qBody"></tbody></table></div>
+            <div class="qi-grid" id="qiGrid"></div>
           </div>
         </div>
       </div>
@@ -1203,10 +1226,9 @@ const SKILLS=[
   ['LangChain','Automation · Exploring',32,'Exploring','#ee343b','ai']
 ];
 $('#skList').innerHTML=SKILLS.map(([n,sub,pct,lvl,col,cat],i)=>`
-  <div class="sk" data-cat="${cat}" data-f="${260+pct*4.5}">
-    <div class="sk-n">${n}<small>${sub}</small></div>
-    <div class="track"><div class="fill" style="--w:${pct}%;--c:${col};--sd:${(i*.06).toFixed(2)}s"></div></div>
-    <span class="sk-l">${lvl}</span>
+  <div class="sk" data-cat="${cat}" data-f="${260+pct*4.5}" title="${sub}">
+    <div class="sk-top"><span class="sk-n">${n}</span><span class="sk-l">${lvl}</span></div>
+    <div class="track"><div class="fill" style="--w:${pct}%;--c:${col};--sd:${(i*.04).toFixed(2)}s"></div></div>
   </div>
 `).join('');
 $$('.sk').forEach(el=>el.addEventListener('mouseenter',()=>SND.note(+el.dataset.f,.26,false)));
@@ -1253,46 +1275,40 @@ $('#domList').innerHTML=DOMAINS.map(([l,w,t,c],i)=>`
 $$('.dom').forEach(el=>el.addEventListener('mouseenter',()=>SND.note(+el.dataset.f,.26,false)));
 
 const QS={
-  projects:{
-    sql:`<span class="kw">SELECT</span> project, domain, stack, key_result <span class="kw">FROM</span> harshal_github <span class="kw">ORDER BY</span> updated <span class="kw">DESC</span>;`,
-    cols:['project','domain','stack','key_result'],
-    rows:[
-      ['ERP Journal Entry Audit','Audit / Finance','MySQL 8.0, Python, Excel, Tableau','5,000 GL lines · 181 flagged · 100% parity'],
-      ['Airline Route Profitability','Aviation EDA','Python, Pandas, Seaborn','14 cost drivers · 6-panel KPI dashboard'],
-      ['Institute Analytics Dashboard','EdTech BI','Advanced Excel, Pivots','Interactive .xlsx reporting workbook'],
-      ['E-Commerce & City Tour EDA','Sales & Pricing','Python, Pandas, Matplotlib','50k+ sales & 300+ tour records analyzed']
+  readiness:{
+    sql:`<span class="kw">SELECT</span> tier, focus, status <span class="kw">FROM</span> analyst_readiness <span class="kw">GROUP BY</span> tier;`,
+    cards:[
+      ['Day-1 Ready','Core Analytics & BI','Python, Pandas, Excel Pivots, Power BI DAX & EDA.'],
+      ['Project-Proven','SQL & Visual BI','MySQL 8.0 CTEs/window funcs & Tableau Public .twbx.'],
+      ['Actively Growing','AI & Engineering','Scikit-learn ML baselines, GenAI agents & LangChain.']
     ]
   },
-  internships:{
-    sql:`<span class="kw">SELECT</span> period, role, company, status <span class="kw">FROM</span> internships <span class="kw">ORDER BY</span> status = <span class="fn">'Active'</span> <span class="kw">DESC</span>;`,
-    cols:['period','role','company','status'],
-    rows:[
-      ['Aug 2026 – Present','Data Analytics Intern','ScaleFull Technologies LLP','Active'],
-      ['Dec 2024 – Jan 2025','Software Engineer Intern (AI/ML)','ScaleFull Technologies LLP','Completed'],
-      ['Jan – Mar 2025','Web Development Intern','National Fire Protection & Safety','Completed']
+  impact:{
+    sql:`<span class="kw">SELECT</span> lever, business_outcome <span class="kw">FROM</span> value_delivered <span class="kw">WHERE</span> verified = <span class="fn">true</span>;`,
+    cards:[
+      ['Profit & Cost','Find leaks fast','14 airline expense buckets & route-level margin views.'],
+      ['Revenue & Sales','Spot what sells','50k+ e-comm rows segmented by category & seasonality.'],
+      ['Data Trust','Clean before BI','Nulls, dupes, dates & GL controls checked before charts.']
     ]
   },
-  creds:{
-    sql:`<span class="kw">SELECT</span> title, issuer, date <span class="kw">FROM</span> credentials <span class="kw">ORDER BY</span> date <span class="kw">DESC</span>;`,
-    cols:['title','issuer','date'],
-    rows:[
-      ['Certificate of Presenter – ICDAI 2026','Techno Intl. New Town','Aug 2026'],
-      ['B.E. Computer Science (CGPA 7.44)','DYPIEMR · SPPU','2022–2026'],
-      ['100 Days of Code: Python Bootcamp','Udemy','Nov 2025'],
-      ['Generative AI & AI Agents','Simplilearn (ID 9318072)','Nov 2025'],
-      ['Generative AI & Prompt Eng.','Academy of Skill Dev.','Jul 2024']
+  audit:{
+    sql:`<span class="kw">SELECT</span> rule_id, exception_count, parity <span class="kw">FROM</span> erp_gl_tests <span class="kw">WHERE</span> parity = <span class="fn">'100%'</span>;`,
+    cards:[
+      ['AT-02 · Off-Hours','88 / 80 lines','Weekend & late-night (22:00–06:00 IST) postings.'],
+      ['AT-05 · Vague Text','68 lines','Blank, whitespace, or non-specific GL narrations.'],
+      ['AT-04 · Round ≥ ₹50k','65 lines','Multiples of ₹10,000 flagged for auditor review.'],
+      ['AT-03 / AT-01','30 grp · 15 jrn','Exact duplicate entries & unbalanced Dr ≠ Cr journals.']
     ]
   }
 };
 function runQ(k){
   const q=QS[k];$('#sqlCode').innerHTML=q.sql;
-  $('#qHead').innerHTML=`<tr>${q.cols.map(c=>`<th>${c}</th>`).join('')}</tr>`;
-  $('#qBody').innerHTML=q.rows.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('');
+  $('#qiGrid').innerHTML=q.cards.map(([sm,b,sp])=>`<div class="qi-card"><small>${sm}</small><b>${b}</b><span>${sp}</span></div>`).join('');
 }
 $$('.qt-btn').forEach(b=>b.addEventListener('click',()=>{
   $$('.qt-btn').forEach(x=>x.classList.toggle('on',x===b));runQ(b.dataset.q);SND.tick(1250,.025);
 }));
-runQ('projects');
+runQ('readiness');
 
 /* =========================================================
    ALL 10 VERIFIED PROJECTS + GRID/LIST TOGGLE + MODAL
