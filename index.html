@@ -188,8 +188,24 @@ main{position:relative;z-index:10}
 .narrow{max-width:780px;margin:0 auto;padding:0 clamp(18px,3.5vw,32px)}
 .idx{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:24px}
 .idx b{color:var(--cyan);font-weight:500}
-.sh{font-family:var(--disp);font-size:clamp(38px,6.4vw,84px);font-weight:700;letter-spacing:-.042em;line-height:1.01;margin-bottom:16px}
-.sd{font-size:clamp(17px,1.9vw,22px);color:var(--mut);max-width:680px;margin-bottom:44px;line-height:1.52}
+/* --- MOVIE-TITLE FOCUS-PULL ENTRANCE ON ALL MAIN HEADINGS --- */
+.sh,.simple-copy h2{
+  font-family:var(--disp);font-size:clamp(38px,6.4vw,84px);font-weight:700;
+  letter-spacing:-.042em;line-height:1.01;margin-bottom:16px;
+}
+.sh.rv,.simple-copy h2.rv{
+  opacity:0;filter:blur(18px);letter-spacing:.11em;transform:scale(1.06) translateY(20px);
+  transition:opacity 1.75s var(--e),filter 1.9s var(--e),letter-spacing 1.85s var(--e),transform 1.85s var(--e);
+}
+.sh.rv.in,.simple-copy h2.rv.in{
+  opacity:1;filter:blur(0);letter-spacing:-.042em;transform:scale(1) translateY(0);
+}
+@keyframes titlePull{
+  from{opacity:0;filter:blur(14px);letter-spacing:.09em;transform:scale(1.04) translateY(8px)}
+  to{opacity:1;filter:blur(0);letter-spacing:-.04em;transform:scale(1) translateY(0)}
+}
+.rm-pull{animation:titlePull 1.05s var(--e) both}
+.sd{font-size:clamp(16px,1.8vw,21px);color:var(--mut);max-width:600px;margin-bottom:40px;line-height:1.5}
 
 /* --- 01. EXECUTIVE OVERVIEW (4 KPI BOXES) --- */
 .ov-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px}
@@ -313,7 +329,7 @@ table.qt tbody tr:hover{background:rgba(0,183,221,.05)}
 .sl-btns button:hover{border-color:var(--cyan);background:var(--cyan-s);color:var(--cyan)}
 
 /* --- SHOWSTOPPER: SCROLL-DRIVEN ROADMAP WITH GRANULATED WALKING BOY --- */
-#roadmap{height:290vh;position:relative;padding:0}
+#roadmap{height:420vh;position:relative;padding:0}
 .road-stick{
   position:sticky;top:0;height:100vh;height:100svh;width:100%;overflow:hidden;
   display:flex;flex-direction:column;justify-content:space-between;
@@ -371,7 +387,7 @@ table.qt tbody tr:hover{background:rgba(0,183,221,.05)}
 /* --- 05. CLEAN, SIMPLE HUMAN-READABLE SUMMARY (LAST SCROLL!) --- */
 #summary{padding-bottom:130px;background:linear-gradient(to bottom,transparent,rgba(8,10,16,.92) 25%,#07090d)}
 .simple-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:42px;align-items:start}
-.simple-copy h2{font-family:var(--disp);font-size:clamp(32px,4.8vw,52px);font-weight:700;letter-spacing:-.04em;line-height:1.06;margin-bottom:16px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.simple-copy h2{font-size:clamp(34px,5.2vw,62px);line-height:1.05;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .simple-copy p{font-size:16px;color:rgba(244,246,251,.8);line-height:1.72;margin-bottom:18px}
 .simple-copy ul{padding-left:18px;display:grid;gap:8px;font-size:15px;color:var(--mut);margin-bottom:24px}
 .simple-copy li strong{color:var(--fg);font-weight:500}
@@ -772,12 +788,12 @@ table.qt tbody tr:hover{background:rgba(0,183,221,.05)}
       <div class="idx rv"><b>Simple Summary</b><span>Plain-English Overview</span></div>
       <div class="simple-wrap">
         <div class="simple-copy rv">
-          <h2>In simple words.</h2>
-          <p>Hi, I’m <strong>Harshal Jain</strong>—a Computer Science graduate and Data Analyst based in Pune. I take messy spreadsheets, sales logs, and raw database tables, clean them carefully, and turn them into clear reports and dashboards that help teams make better decisions.</p>
+          <h2 class="rv">In simple words.</h2>
+          <p>I’m <strong>Harshal Jain</strong>, a Data Analyst in Pune. I clean messy data and turn it into clear SQL queries, Excel reports, and Power BI dashboards.</p>
           <ul>
-            <li><strong>Ready right now:</strong> Data cleaning, EDA, Excel reports, Power BI &amp; Tableau dashboards, and SQL queries/checks.</li>
-            <li><strong>Proven work:</strong> 10 public GitHub projects spanning finance/audit SQL, aviation profitability, e-commerce sales, pricing analysis, and ML baselines.</li>
-            <li><strong>Growing next:</strong> Deeper SQL, data engineering concepts, machine learning, generative AI, and LangChain.</li>
+            <li><strong>Ready now:</strong> Python, SQL, Power BI, Advanced Excel &amp; Tableau.</li>
+            <li><strong>Proof:</strong> 10 public GitHub projects + ICDAI 2026 presentation.</li>
+            <li><strong>Growing next:</strong> ML, generative AI &amp; LangChain.</li>
           </ul>
           <div class="simple-acts">
             <a class="btn primary" href="Harshal_Jain_Resume.pdf" download="Harshal_Jain_Resume.pdf">Download Resume (PDF) ↓</a>
@@ -862,13 +878,50 @@ const SND={
     });
   },
   route(node,wet=.48){node.connect(this.master);if(this.rev&&wet>0){const wg=this.ctx.createGain();wg.gain.value=wet;node.connect(wg);wg.connect(this.rev)}},
+  musicTimer:null,musicIdx:0,
+  startMusic(){
+    if(this.musicTimer||!this.ctx)return;
+    // Gentle warm ambient piano/pad progression: Dm9 -> Bbmaj7 -> Fmaj7 -> C6
+    const chords=[
+      [146.83,220.00,261.63,329.63,349.23],
+      [116.54,174.61,220.00,293.66,349.23],
+      [174.61,220.00,261.63,329.63,392.00],
+      [130.81,196.00,220.00,261.63,329.63]
+    ];
+    const playChord=()=>{
+      if(!this.on||!this.ctx)return;
+      const now=this.ctx.currentTime,ch=chords[this.musicIdx%chords.length];
+      ch.forEach((f,i)=>{
+        const o=this.ctx.createOscillator(),fl=this.ctx.createBiquadFilter(),g=this.ctx.createGain();
+        o.type=i===0?'sine':'triangle';
+        o.frequency.setValueAtTime(f,now+i*.12);
+        fl.type='lowpass';fl.frequency.value=i===0?420:980;
+        g.gain.setValueAtTime(.0001,now+i*.12);
+        g.gain.linearRampToValueAtTime(i===0?.042:.020,now+i*.12+.48);
+        g.gain.exponentialRampToValueAtTime(.0001,now+i*.12+4.8);
+        o.connect(fl);fl.connect(g);this.route(g,.78);
+        o.start(now+i*.12);o.stop(now+i*.12+5.0);
+      });
+      // Delicate distant bell note floating on top
+      const bell=ch[2+(this.musicIdx%3)]*2;
+      const bo=this.ctx.createOscillator(),bg=this.ctx.createGain();
+      bo.type='sine';bo.frequency.setValueAtTime(bell,now+2.1);
+      bg.gain.setValueAtTime(.0001,now+2.1);bg.gain.linearRampToValueAtTime(.014,now+2.16);bg.gain.exponentialRampToValueAtTime(.0001,now+4.4);
+      bo.connect(bg);this.route(bg,.88);bo.start(now+2.1);bo.stop(now+4.6);
+      this.musicIdx++;
+    };
+    playChord();
+    this.musicTimer=setInterval(playChord,4800);
+  },
+  stopMusic(){if(this.musicTimer){clearInterval(this.musicTimer);this.musicTimer=null}},
   set(v){
     if(v){this.init();if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume()}
     this.on=!!(v&&this.ctx);
     const b=$('#sndBtn'),l=$('#sndLbl');b.classList.toggle('on',this.on);b.setAttribute('aria-pressed',this.on);l.textContent=this.on?'On':'Off';
     const t=this.ctx?this.ctx.currentTime:0;
-    if(this.ambG)this.ambG.gain.setTargetAtTime(this.on?.055:0,t,.4);
-    if(this.droneG)this.droneG.gain.setTargetAtTime(this.on?.085:0,t,.5);
+    if(this.ambG)this.ambG.gain.setTargetAtTime(this.on?.045:0,t,.45);
+    if(this.droneG)this.droneG.gain.setTargetAtTime(this.on?.058:0,t,.6);
+    if(this.on)this.startMusic();else this.stopMusic();
   },
   updateScroll(sp,pp,vel){
     if(!this.on||!this.ctx)return;
@@ -1448,31 +1501,36 @@ function drawGranulatedBoy(x,y,phase,dir,t){
   const rect=rmSec.getBoundingClientRect();
   const maxS=Math.max(1,rmSec.offsetHeight-innerHeight);
   roadP=cl(-rect.top/maxS);
-  const delta=roadP-roadCur;
+  // Gentle dwell curve: slows down at each of the 6 milestones so users never miss one!
+  const steps=ROAD_MS.length-1;
+  const seg=roadP*steps,idx=Math.min(steps-1,Math.floor(seg)),frac=seg-idx;
+  const easedFrac=frac<.18?0:frac>.82?1:sm((frac-.18)/.64);
+  const targetCur=(idx+easedFrac)/steps;
+  const delta=targetCur-roadCur;
   if(Math.abs(delta)>.0004)boyDir=delta>0?1:-1;
-  roadCur+=delta*.09;
-  walkDist+=Math.abs(delta)*44;
+  roadCur+=delta*.065;
+  walkDist+=Math.abs(delta)*48;
 
   // Footstep audio tick & dust puff on each stride!
   const stepSign=Math.sin(walkDist)>=0?1:-1;
   const boyU=lp(.08,.92,roadCur);
   const boyX=boyU*rW,boyY=roadY(boyU);
-  if(Math.abs(delta)>.0012&&stepSign!==lastStepSign){
+  if(Math.abs(delta)>.0008&&stepSign!==lastStepSign){
     lastStepSign=stepSign;
-    if(rect.top<innerHeight&&rect.bottom>0)SND.tick(340+Math.random()*90,.016);
+    if(rect.top<innerHeight&&rect.bottom>0)SND.tick(340+Math.random()*80,.015);
     for(let i=0;i<6;i++)footDust.push({x:boyX-boyDir*4+(Math.random()-.5)*12,y:boyY-2,vx:-boyDir*(.4+Math.random()*1.4),vy:-(.4+Math.random()*1.2),a:.85,s:1+Math.random()*1.4});
   }
 
-  // Active milestone sync
+  // Active milestone sync with movie-title focus-pull animation!
   const msIdx=Math.min(ROAD_MS.length-1,Math.max(0,Math.round(roadCur*(ROAD_MS.length-1))));
   if(msIdx!==lastRoadIdx){
     lastRoadIdx=msIdx;
-    const m=ROAD_MS[msIdx];
-    $('#rmDate').textContent=`${m.yr} · MILESTONE 0${msIdx+1} / 0${ROAD_MS.length}`;
-    $('#rmTitle').textContent=m.title;
-    $('#rmDesc').textContent=m.desc;
+    const m=ROAD_MS[msIdx],rmT=$('#rmTitle'),rmD=$('#rmDesc');
+    $('#rmDate').textContent=`${m.yr} · STOP 0${msIdx+1} OF 0${ROAD_MS.length} · SCROLL SLOWLY`;
+    rmT.textContent=m.title;rmD.textContent=m.desc;
+    rmT.classList.remove('rm-pull');void rmT.offsetWidth;rmT.classList.add('rm-pull');
     $$('.rm-pill').forEach((b,j)=>b.classList.toggle('on',j===msIdx));
-    if(rect.top<innerHeight*.5&&rect.bottom>innerHeight*.3)SND.note(330+msIdx*58,.32,false);
+    if(rect.top<innerHeight*.5&&rect.bottom>innerHeight*.3)SND.note(330+msIdx*58,.36,false);
   }
 
   rCx.clearRect(0,0,rW,rH);
